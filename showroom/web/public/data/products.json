@@ -1,0 +1,1412 @@
+[
+ {
+  "id": "hall",
+  "sku": "NAMUNA-001",
+  "department": "hallway",
+  "zone": "hall",
+  "name": "Prixojka 125 sm",
+  "price": 1090000,
+  "size": [125, 36, 200],
+  "text": "O‘rindiq, ilgich, ko‘zgu va poyabzal bo‘limi",
+  "material": "LDSP 16 mm, kromka 1 mm",
+  "stock": 4,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Fasad",
+    "slot": "hall.front",
+    "palette": "front"
+   },
+   {
+    "label": "Korpus",
+    "slot": "hall.body",
+    "palette": "wood"
+   },
+   {
+    "label": "O‘rindiq",
+    "slot": "hall.seat",
+    "palette": "fab"
+   }
+  ],
+  "view": {
+   "angle": 22,
+   "free": false
+  },
+  "keywords": "прихожая"
+ },
+ {
+  "id": "sofa",
+  "sku": "NAMUNA-002",
+  "department": "living",
+  "zone": "zal",
+  "name": "Divan, uch kishilik",
+  "price": 8900000,
+  "size": [232, 98, 88],
+  "text": "Yumshoq o‘rindiq va suyanchiq",
+  "material": "Mato qoplama, yog‘och karkas",
+  "stock": 12,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Mato",
+    "slot": "sofa.fab",
+    "palette": "fab"
+   },
+   {
+    "label": "Yog‘och",
+    "slot": "sofa.wood",
+    "palette": "wood"
+   }
+  ],
+  "view": {
+   "angle": 28,
+   "free": false
+  },
+  "keywords": "диван yumshoq mebel"
+ },
+ {
+  "id": "arm",
+  "sku": "NAMUNA-003",
+  "department": "living",
+  "zone": "zal",
+  "name": "Yumaloq kreslo",
+  "price": 3650000,
+  "size": [84, 78, 80],
+  "text": "Atrofini o‘rab turuvchi suyanchiq",
+  "material": "Mato qoplama, yog‘och karkas",
+  "stock": 7,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Mato",
+    "slot": "arm.fab",
+    "palette": "fab"
+   },
+   {
+    "label": "Yog‘och",
+    "slot": "arm.wood",
+    "palette": "wood"
+   }
+  ],
+  "view": {
+   "angle": -25,
+   "free": true
+  },
+  "keywords": "кресло yumshoq mebel"
+ },
+ {
+  "id": "coffee",
+  "sku": "NAMUNA-004",
+  "department": "living",
+  "zone": "zal",
+  "name": "Jurnal stoli, juft",
+  "price": 2150000,
+  "size": [132, 100, 49],
+  "text": "Yog‘och va marmar, ikki stoldan iborat",
+  "material": "LDSP va yog‘och",
+  "stock": 2,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Yog‘och",
+    "slot": "coffee.wood",
+    "palette": "wood"
+   }
+  ],
+  "view": {
+   "angle": 30,
+   "free": true
+  },
+  "keywords": "стол"
+ },
+ {
+  "id": "tv",
+  "sku": "NAMUNA-005",
+  "department": "living",
+  "zone": "zal",
+  "name": "TV tumba 184 sm",
+  "price": 3200000,
+  "size": [184, 42, 53],
+  "text": "Reykali old panel",
+  "material": "LDSP va yog‘och",
+  "stock": 9,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Yog‘och",
+    "slot": "tv.wood",
+    "palette": "wood"
+   }
+  ],
+  "view": {
+   "angle": 24,
+   "free": false
+  }
+ },
+ {
+  "id": "lamp",
+  "sku": "NAMUNA-006",
+  "department": "accessories",
+  "zone": "zal",
+  "name": "Egma torsher",
+  "price": 1290000,
+  "size": [81, 33, 179],
+  "text": "Marmar asosli",
+  "material": "Bo‘yalgan metall",
+  "stock": 0,
+  "deliveryDays": 10,
+  "options": [
+   {
+    "label": "Qalpoq",
+    "slot": "lamp.shade",
+    "palette": "metal"
+   }
+  ],
+  "view": {
+   "angle": 100,
+   "free": false
+  }
+ },
+ {
+  "id": "rug",
+  "sku": "NAMUNA-007",
+  "department": "accessories",
+  "zone": "zal",
+  "name": "Gilam 300 × 230",
+  "price": 1850000,
+  "size": [300, 230, 2],
+  "text": "Qisqa tukli",
+  "material": "Jun aralash tola",
+  "stock": 15,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Rang",
+    "slot": "rug.fab",
+    "palette": "rug"
+   }
+  ],
+  "view": {
+   "angle": 25,
+   "free": true
+  }
+ },
+ {
+  "id": "kitchen",
+  "sku": "NAMUNA-008",
+  "department": "kitchen",
+  "zone": "kitchen",
+  "name": "Oshxona garnituri 3,65 m",
+  "price": 14800000,
+  "size": [365, 58, 218],
+  "text": "Yuqori, pastki modullar va penal",
+  "material": "LDSP 16 mm, kromka 1 mm",
+  "stock": 6,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Fasad",
+    "slot": "kit.front",
+    "palette": "front"
+   },
+   {
+    "label": "Korpus",
+    "slot": "kit.body",
+    "palette": "wood"
+   },
+   {
+    "label": "Stoleshnitsa",
+    "slot": "kit.top",
+    "palette": "wood"
+   }
+  ],
+  "view": {
+   "angle": 20,
+   "free": false
+  },
+  "keywords": "кухня kuxnya"
+ },
+ {
+  "id": "table",
+  "sku": "NAMUNA-009",
+  "department": "kitchen",
+  "zone": "kitchen",
+  "name": "Oshxona stoli 210 sm",
+  "price": 5400000,
+  "size": [210, 96, 75],
+  "text": "Olti kishilik, yumaloq burchakli",
+  "material": "LDSP va yog‘och",
+  "stock": 4,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Yog‘och",
+    "slot": "table.wood",
+    "palette": "wood"
+   }
+  ],
+  "view": {
+   "angle": 35,
+   "free": true
+  },
+  "keywords": "стол"
+ },
+ {
+  "id": "chair",
+  "sku": "NAMUNA-010",
+  "department": "kitchen",
+  "zone": "kitchen",
+  "name": "Yumshoq stul",
+  "price": 890000,
+  "size": [52, 52, 79],
+  "text": "Belni ushlab turadigan suyanchiq",
+  "material": "Mato qoplama, yog‘och karkas",
+  "stock": 12,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Mato",
+    "slot": "chair.fab",
+    "palette": "fab"
+   },
+   {
+    "label": "Yog‘och",
+    "slot": "chair.wood",
+    "palette": "wood"
+   }
+  ],
+  "view": {
+   "angle": 150,
+   "free": true
+  },
+  "keywords": "стул"
+ },
+ {
+  "id": "pend",
+  "sku": "NAMUNA-011",
+  "department": "accessories",
+  "zone": "kitchen",
+  "name": "Osma chiroq, uchtalik",
+  "price": 1680000,
+  "size": [161, 37, 20],
+  "text": "Stol ustiga",
+  "material": "Bo‘yalgan metall",
+  "stock": 7,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Qalpoq",
+    "slot": "pend.shade",
+    "palette": "metal"
+   }
+  ],
+  "view": {
+   "angle": 20,
+   "free": true
+  }
+ },
+ {
+  "id": "bed",
+  "sku": "NAMUNA-012",
+  "department": "bedroom",
+  "zone": "bed",
+  "name": "Krovat 160 × 200",
+  "price": 9800000,
+  "size": [182, 220, 115],
+  "text": "Yumshoq bosh qismli",
+  "material": "Mato qoplama, yog‘och karkas",
+  "stock": 2,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Mato",
+    "slot": "bed.fab",
+    "palette": "fab"
+   }
+  ],
+  "view": {
+   "angle": 35,
+   "free": false
+  },
+  "keywords": "кровать karavot"
+ },
+ {
+  "id": "night",
+  "sku": "NAMUNA-013",
+  "department": "bedroom",
+  "zone": "bed",
+  "name": "Krovat yoni tumbasi",
+  "price": 390000,
+  "size": [46, 40, 50],
+  "text": "Ikki tortma",
+  "material": "LDSP 16 mm, kromka 1 mm",
+  "stock": 9,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Fasad",
+    "slot": "night.front",
+    "palette": "front"
+   },
+   {
+    "label": "Korpus",
+    "slot": "night.body",
+    "palette": "wood"
+   }
+  ],
+  "view": {
+   "angle": -18,
+   "free": false
+  }
+ },
+ {
+  "id": "bench",
+  "sku": "NAMUNA-014",
+  "department": "bedroom",
+  "zone": "bed",
+  "name": "Banketka 130 sm",
+  "price": 1450000,
+  "size": [130, 45, 48],
+  "text": "Krovat oldi uchun yumshoq o‘rindiq",
+  "material": "Mato qoplama, yog‘och karkas",
+  "stock": 0,
+  "deliveryDays": 10,
+  "options": [
+   {
+    "label": "Mato",
+    "slot": "bench.fab",
+    "palette": "fab"
+   },
+   {
+    "label": "Yog‘och",
+    "slot": "bench.wood",
+    "palette": "wood"
+   }
+  ],
+  "view": {
+   "angle": 30,
+   "free": true
+  }
+ },
+ {
+  "id": "kbed",
+  "sku": "NAMUNA-015",
+  "department": "kids",
+  "zone": "kids",
+  "name": "Bolalar krovati «Uycha»",
+  "price": 3950000,
+  "size": [98, 198, 184],
+  "text": "90 × 190 matras uchun, himoya to‘sig‘i bilan",
+  "material": "LDSP 16 mm, kromka 1 mm",
+  "stock": 15,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Karkas",
+    "slot": "kbed.body",
+    "palette": "front"
+   },
+   {
+    "label": "Yon taxta",
+    "slot": "kbed.front",
+    "palette": "front"
+   },
+   {
+    "label": "Choyshab",
+    "slot": "kbed.fab",
+    "palette": "fab"
+   }
+  ],
+  "view": {
+   "angle": 40,
+   "free": false
+  },
+  "keywords": "кровать karavot"
+ },
+ {
+  "id": "kdesk",
+  "sku": "NAMUNA-016",
+  "department": "kids",
+  "zone": "kids",
+  "name": "Parta 100 sm",
+  "price": 850000,
+  "size": [100, 50, 75],
+  "text": "Uch tortmali dars stoli",
+  "material": "LDSP 16 mm, kromka 1 mm",
+  "stock": 6,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Fasad",
+    "slot": "kdesk.front",
+    "palette": "front"
+   },
+   {
+    "label": "Korpus",
+    "slot": "kdesk.body",
+    "palette": "wood"
+   }
+  ],
+  "view": {
+   "angle": -22,
+   "free": false
+  },
+  "keywords": "стол stol"
+ },
+ {
+  "id": "kshelf",
+  "sku": "NAMUNA-017",
+  "department": "kids",
+  "zone": "kids",
+  "name": "Kitob va o‘yinchoq javoni",
+  "price": 1150000,
+  "size": [100, 34, 110],
+  "text": "Pastida ikki tortma",
+  "material": "LDSP 16 mm, kromka 1 mm",
+  "stock": 4,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Fasad",
+    "slot": "kshelf.front",
+    "palette": "front"
+   },
+   {
+    "label": "Korpus",
+    "slot": "kshelf.body",
+    "palette": "wood"
+   }
+  ],
+  "view": {
+   "angle": 20,
+   "free": false
+  }
+ },
+ {
+  "id": "desk",
+  "sku": "NAMUNA-018",
+  "department": "office",
+  "zone": "office",
+  "name": "Ish stoli 160 sm",
+  "price": 3900000,
+  "size": [160, 75, 75],
+  "text": "Uch tortmali, metall oyoqli",
+  "material": "LDSP va yog‘och",
+  "stock": 12,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Yog‘och",
+    "slot": "desk.wood",
+    "palette": "wood"
+   }
+  ],
+  "view": {
+   "angle": -28,
+   "free": true
+  },
+  "keywords": "стол"
+ },
+ {
+  "id": "ochair",
+  "sku": "NAMUNA-019",
+  "department": "office",
+  "zone": "office",
+  "name": "Ofis kreslosi",
+  "price": 2350000,
+  "size": [68, 66, 104],
+  "text": "Aylanadi, balandligi sozlanadi",
+  "material": "Mato qoplama, yog‘och karkas",
+  "stock": 7,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Mato",
+    "slot": "ochair.fab",
+    "palette": "fab"
+   }
+  ],
+  "view": {
+   "angle": -40,
+   "free": true
+  }
+ },
+ {
+  "id": "shelf",
+  "sku": "NAMUNA-020",
+  "department": "office",
+  "zone": "office",
+  "name": "Kitob javoni 220 sm",
+  "price": 5200000,
+  "size": [220, 34, 210],
+  "text": "Ochiq va yopiq bo‘limli",
+  "material": "LDSP va yog‘och",
+  "stock": 2,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Yog‘och",
+    "slot": "shelf.wood",
+    "palette": "wood"
+   }
+  ],
+  "view": {
+   "angle": -18,
+   "free": false
+  }
+ },
+ {
+  "id": "van",
+  "sku": "NAMUNA-021",
+  "department": "bath",
+  "zone": "bath",
+  "name": "Lavabo tumbasi, ko‘zguli",
+  "price": 2650000,
+  "size": [80, 48, 164],
+  "text": "Osma tumba, lavabo va ko‘zguli shkaf",
+  "material": "LDSP 16 mm, kromka 1 mm",
+  "stock": 9,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Fasad",
+    "slot": "van.front",
+    "palette": "front"
+   },
+   {
+    "label": "Korpus",
+    "slot": "van.body",
+    "palette": "wood"
+   }
+  ],
+  "view": {
+   "angle": 18,
+   "free": false
+  }
+ },
+ {
+  "id": "penal",
+  "sku": "NAMUNA-022",
+  "department": "bath",
+  "zone": "bath",
+  "name": "Osma penal 170 sm",
+  "price": 1350000,
+  "size": [35, 34, 170],
+  "text": "Ikki eshik, ochiq bo‘lim",
+  "material": "LDSP 16 mm, kromka 1 mm",
+  "stock": 0,
+  "deliveryDays": 10,
+  "options": [
+   {
+    "label": "Fasad",
+    "slot": "pen.front",
+    "palette": "front"
+   },
+   {
+    "label": "Korpus",
+    "slot": "pen.body",
+    "palette": "wood"
+   }
+  ],
+  "view": {
+   "angle": -24,
+   "free": false
+  }
+ },
+ {
+  "id": "ward4",
+  "sku": "NAMUNA-023",
+  "department": "bedroom",
+  "zone": "ward",
+  "name": "Shkaf 4 eshikli, 200 sm",
+  "price": 5900000,
+  "size": [200, 60, 230],
+  "text": "Ikki keng bo‘lim",
+  "material": "LDSP 16 mm, kromka 1 mm",
+  "stock": 15,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Fasad",
+    "slot": "ward4.front",
+    "palette": "front"
+   },
+   {
+    "label": "Korpus",
+    "slot": "ward4.body",
+    "palette": "wood"
+   }
+  ],
+  "view": {
+   "angle": 24,
+   "free": false
+  },
+  "keywords": "шкаф garderob"
+ },
+ {
+  "id": "ward3",
+  "sku": "NAMUNA-024",
+  "department": "bedroom",
+  "zone": "ward",
+  "name": "Shkaf 3 bo‘limli, 150 sm",
+  "price": 4700000,
+  "size": [150, 60, 230],
+  "text": "Tortma va ochiq polka bilan",
+  "material": "LDSP 16 mm, kromka 1 mm",
+  "stock": 6,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Fasad",
+    "slot": "ward3.front",
+    "palette": "front"
+   },
+   {
+    "label": "Korpus",
+    "slot": "ward3.body",
+    "palette": "wood"
+   }
+  ],
+  "view": {
+   "angle": 18,
+   "free": false
+  },
+  "keywords": "шкаф garderob"
+ },
+ {
+  "id": "ward2",
+  "sku": "NAMUNA-025",
+  "department": "bedroom",
+  "zone": "ward",
+  "name": "Shkaf 2 eshikli, 100 sm",
+  "price": 2900000,
+  "size": [100, 60, 230],
+  "text": "Kichik xona uchun",
+  "material": "LDSP 16 mm, kromka 1 mm",
+  "stock": 4,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Fasad",
+    "slot": "ward2.front",
+    "palette": "front"
+   },
+   {
+    "label": "Korpus",
+    "slot": "ward2.body",
+    "palette": "wood"
+   }
+  ],
+  "view": {
+   "angle": -20,
+   "free": false
+  },
+  "keywords": "шкаф garderob"
+ },
+ {
+  "id": "panA",
+  "sku": "NAMUNA-026",
+  "department": "walls",
+  "zone": "walls",
+  "name": "Reykali panel",
+  "price": 420000,
+  "size": [64, 3, 250],
+  "text": "Qora asosda yog‘och reyka",
+  "material": "LDSP va yog‘och",
+  "stock": 12,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Rang",
+    "slot": "panA.pan",
+    "palette": "wood"
+   }
+  ],
+  "view": {
+   "angle": 25,
+   "free": false
+  }
+ },
+ {
+  "id": "panB",
+  "sku": "NAMUNA-027",
+  "department": "walls",
+  "zone": "walls",
+  "name": "Yog‘och panel",
+  "price": 360000,
+  "size": [64, 2, 250],
+  "text": "Tekis LDSP panel",
+  "material": "LDSP va yog‘och",
+  "stock": 7,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Rang",
+    "slot": "panB.pan",
+    "palette": "wood"
+   }
+  ],
+  "view": {
+   "angle": 25,
+   "free": false
+  }
+ },
+ {
+  "id": "panC",
+  "sku": "NAMUNA-028",
+  "department": "walls",
+  "zone": "walls",
+  "name": "Marmar panel",
+  "price": 480000,
+  "size": [64, 1, 250],
+  "text": "Yaltiroq, tosh naqshli",
+  "material": "PVX panel, tosh naqshli",
+  "stock": 2,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Rang",
+    "slot": "panC.pan",
+    "palette": "stone"
+   }
+  ],
+  "view": {
+   "angle": -25,
+   "free": false
+  }
+ },
+ {
+  "id": "panD",
+  "sku": "NAMUNA-029",
+  "department": "walls",
+  "zone": "walls",
+  "name": "Yumshoq panel",
+  "price": 690000,
+  "size": [64, 5, 250],
+  "text": "Mato qoplangan, kvadratli",
+  "material": "Mato qoplama, yog‘och karkas",
+  "stock": 9,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Mato",
+    "slot": "panD.pan",
+    "palette": "fab"
+   }
+  ],
+  "view": {
+   "angle": -25,
+   "free": false
+  }
+ },
+ {
+  "id": "panE",
+  "sku": "NAMUNA-030",
+  "department": "walls",
+  "zone": "walls",
+  "name": "To‘lqinli panel",
+  "price": 390000,
+  "size": [64, 3, 250],
+  "text": "Vertikal to‘lqin relyefi",
+  "material": "LDSP va yog‘och",
+  "stock": 0,
+  "deliveryDays": 10,
+  "options": [
+   {
+    "label": "Rang",
+    "slot": "panE.pan",
+    "palette": "front"
+   }
+  ],
+  "view": {
+   "angle": -25,
+   "free": false
+  }
+ },
+ {
+  "id": "pufA",
+  "sku": "NAMUNA-031",
+  "department": "living",
+  "zone": "puf",
+  "name": "Yumaloq pufik, buklé",
+  "price": 450000,
+  "size": [47, 47, 43],
+  "text": "Mayda tukli mato",
+  "material": "Mato qoplama, yog‘och karkas",
+  "stock": 15,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Mato",
+    "slot": "pufA.fab",
+    "palette": "fab"
+   }
+  ],
+  "view": {
+   "angle": -15,
+   "free": true
+  },
+  "keywords": "пуф"
+ },
+ {
+  "id": "pufB",
+  "sku": "NAMUNA-032",
+  "department": "living",
+  "zone": "puf",
+  "name": "Kvadrat pufik",
+  "price": 420000,
+  "size": [45, 45, 45],
+  "text": "Yumshoq ustki qismi",
+  "material": "Mato qoplama, yog‘och karkas",
+  "stock": 6,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Mato",
+    "slot": "pufB.fab",
+    "palette": "fab"
+   }
+  ],
+  "view": {
+   "angle": 20,
+   "free": true
+  },
+  "keywords": "пуф"
+ },
+ {
+  "id": "pufC",
+  "sku": "NAMUNA-033",
+  "department": "living",
+  "zone": "puf",
+  "name": "Yumaloq pufik, och rang",
+  "price": 450000,
+  "size": [47, 47, 43],
+  "text": "Mayda tukli mato",
+  "material": "Mato qoplama, yog‘och karkas",
+  "stock": 4,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Mato",
+    "slot": "pufC.fab",
+    "palette": "fab"
+   }
+  ],
+  "view": {
+   "angle": 10,
+   "free": true
+  },
+  "keywords": "пуф"
+ },
+ {
+  "id": "pufD",
+  "sku": "NAMUNA-034",
+  "department": "living",
+  "zone": "puf",
+  "name": "Kvadrat pufik, to‘q rang",
+  "price": 420000,
+  "size": [45, 45, 45],
+  "text": "Yumshoq ustki qismi",
+  "material": "Mato qoplama, yog‘och karkas",
+  "stock": 12,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Mato",
+    "slot": "pufD.fab",
+    "palette": "fab"
+   }
+  ],
+  "view": {
+   "angle": 10,
+   "free": true
+  },
+  "keywords": "пуф"
+ },
+ {
+  "id": "tumA40",
+  "sku": "NAMUNA-035",
+  "department": "bedroom",
+  "zone": "tumba",
+  "name": "Tumba ochiq bo‘limli, 40 sm",
+  "price": 320000,
+  "size": [40, 40, 50],
+  "text": "Bitta tortma, ochiq bo‘lim",
+  "material": "LDSP 16 mm, kromka 1 mm",
+  "stock": 7,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Fasad",
+    "slot": "tumA40.front",
+    "palette": "front"
+   },
+   {
+    "label": "Korpus",
+    "slot": "tumA40.body",
+    "palette": "wood"
+   }
+  ],
+  "view": {
+   "angle": 20,
+   "free": false
+  },
+  "keywords": "тумба"
+ },
+ {
+  "id": "tumA50",
+  "sku": "NAMUNA-036",
+  "department": "bedroom",
+  "zone": "tumba",
+  "name": "Tumba ochiq bo‘limli, 50 sm",
+  "price": 360000,
+  "size": [50, 40, 50],
+  "text": "Bitta tortma, ochiq bo‘lim",
+  "material": "LDSP 16 mm, kromka 1 mm",
+  "stock": 2,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Fasad",
+    "slot": "tumA50.front",
+    "palette": "front"
+   },
+   {
+    "label": "Korpus",
+    "slot": "tumA50.body",
+    "palette": "wood"
+   }
+  ],
+  "view": {
+   "angle": 20,
+   "free": false
+  },
+  "keywords": "тумба"
+ },
+ {
+  "id": "tumB40",
+  "sku": "NAMUNA-037",
+  "department": "bedroom",
+  "zone": "tumba",
+  "name": "Tumba 2 tortmali, 40 sm",
+  "price": 350000,
+  "size": [40, 40, 50],
+  "text": "Ikki tortma",
+  "material": "LDSP 16 mm, kromka 1 mm",
+  "stock": 9,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Fasad",
+    "slot": "tumB40.front",
+    "palette": "front"
+   },
+   {
+    "label": "Korpus",
+    "slot": "tumB40.body",
+    "palette": "wood"
+   }
+  ],
+  "view": {
+   "angle": 20,
+   "free": false
+  },
+  "keywords": "тумба"
+ },
+ {
+  "id": "tumB50",
+  "sku": "NAMUNA-038",
+  "department": "bedroom",
+  "zone": "tumba",
+  "name": "Tumba 2 tortmali, 50 sm",
+  "price": 390000,
+  "size": [50, 40, 50],
+  "text": "Ikki tortma",
+  "material": "LDSP 16 mm, kromka 1 mm",
+  "stock": 0,
+  "deliveryDays": 10,
+  "options": [
+   {
+    "label": "Fasad",
+    "slot": "tumB50.front",
+    "palette": "front"
+   },
+   {
+    "label": "Korpus",
+    "slot": "tumB50.body",
+    "palette": "wood"
+   }
+  ],
+  "view": {
+   "angle": 20,
+   "free": false
+  },
+  "keywords": "тумба"
+ },
+ {
+  "id": "tumC40",
+  "sku": "NAMUNA-039",
+  "department": "bedroom",
+  "zone": "tumba",
+  "name": "Tumba 3 tortmali, 40 sm",
+  "price": 420000,
+  "size": [40, 40, 56],
+  "text": "Uch tortma",
+  "material": "LDSP 16 mm, kromka 1 mm",
+  "stock": 15,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Fasad",
+    "slot": "tumC40.front",
+    "palette": "front"
+   },
+   {
+    "label": "Korpus",
+    "slot": "tumC40.body",
+    "palette": "wood"
+   }
+  ],
+  "view": {
+   "angle": 20,
+   "free": false
+  },
+  "keywords": "тумба"
+ },
+ {
+  "id": "tumC50",
+  "sku": "NAMUNA-040",
+  "department": "bedroom",
+  "zone": "tumba",
+  "name": "Tumba 3 tortmali, 50 sm",
+  "price": 460000,
+  "size": [50, 40, 56],
+  "text": "Uch tortma",
+  "material": "LDSP 16 mm, kromka 1 mm",
+  "stock": 6,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Fasad",
+    "slot": "tumC50.front",
+    "palette": "front"
+   },
+   {
+    "label": "Korpus",
+    "slot": "tumC50.body",
+    "palette": "wood"
+   }
+  ],
+  "view": {
+   "angle": 20,
+   "free": false
+  },
+  "keywords": "тумба"
+ },
+ {
+  "id": "tumD40",
+  "sku": "NAMUNA-041",
+  "department": "bedroom",
+  "zone": "tumba",
+  "name": "Tumba eshikli, 40 sm",
+  "price": 380000,
+  "size": [40, 40, 50],
+  "text": "Eshik va tortma",
+  "material": "LDSP 16 mm, kromka 1 mm",
+  "stock": 4,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Fasad",
+    "slot": "tumD40.front",
+    "palette": "front"
+   },
+   {
+    "label": "Korpus",
+    "slot": "tumD40.body",
+    "palette": "wood"
+   }
+  ],
+  "view": {
+   "angle": 20,
+   "free": false
+  },
+  "keywords": "тумба"
+ },
+ {
+  "id": "tumD50",
+  "sku": "NAMUNA-042",
+  "department": "bedroom",
+  "zone": "tumba",
+  "name": "Tumba eshikli, 50 sm",
+  "price": 420000,
+  "size": [50, 40, 50],
+  "text": "Eshik va tortma",
+  "material": "LDSP 16 mm, kromka 1 mm",
+  "stock": 12,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Fasad",
+    "slot": "tumD50.front",
+    "palette": "front"
+   },
+   {
+    "label": "Korpus",
+    "slot": "tumD50.body",
+    "palette": "wood"
+   }
+  ],
+  "view": {
+   "angle": 20,
+   "free": false
+  },
+  "keywords": "тумба"
+ },
+ {
+  "id": "tumE40",
+  "sku": "NAMUNA-043",
+  "department": "bedroom",
+  "zone": "tumba",
+  "name": "Tumba ochiq, 40 sm",
+  "price": 260000,
+  "size": [40, 40, 50],
+  "text": "Ikki ochiq bo‘lim",
+  "material": "LDSP 16 mm, kromka 1 mm",
+  "stock": 7,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Fasad",
+    "slot": "tumE40.front",
+    "palette": "front"
+   },
+   {
+    "label": "Korpus",
+    "slot": "tumE40.body",
+    "palette": "wood"
+   }
+  ],
+  "view": {
+   "angle": 20,
+   "free": false
+  },
+  "keywords": "тумба"
+ },
+ {
+  "id": "tumE50",
+  "sku": "NAMUNA-044",
+  "department": "bedroom",
+  "zone": "tumba",
+  "name": "Tumba ochiq, 50 sm",
+  "price": 300000,
+  "size": [50, 40, 50],
+  "text": "Ikki ochiq bo‘lim",
+  "material": "LDSP 16 mm, kromka 1 mm",
+  "stock": 2,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Fasad",
+    "slot": "tumE50.front",
+    "palette": "front"
+   },
+   {
+    "label": "Korpus",
+    "slot": "tumE50.body",
+    "palette": "wood"
+   }
+  ],
+  "view": {
+   "angle": 20,
+   "free": false
+  },
+  "keywords": "тумба"
+ },
+ {
+  "id": "komA",
+  "sku": "NAMUNA-045",
+  "department": "bedroom",
+  "zone": "komod",
+  "name": "Komod 4 tortmali, 80 sm",
+  "price": 980000,
+  "size": [80, 45, 85],
+  "text": "Tor joy uchun",
+  "material": "LDSP 16 mm, kromka 1 mm",
+  "stock": 9,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Fasad",
+    "slot": "komA.front",
+    "palette": "front"
+   },
+   {
+    "label": "Korpus",
+    "slot": "komA.body",
+    "palette": "wood"
+   }
+  ],
+  "view": {
+   "angle": 20,
+   "free": false
+  },
+  "keywords": "комод"
+ },
+ {
+  "id": "komB",
+  "sku": "NAMUNA-046",
+  "department": "bedroom",
+  "zone": "komod",
+  "name": "Komod 6 tortmali, 120 sm",
+  "price": 1390000,
+  "size": [120, 45, 80],
+  "text": "Ikki qator tortma",
+  "material": "LDSP 16 mm, kromka 1 mm",
+  "stock": 0,
+  "deliveryDays": 10,
+  "options": [
+   {
+    "label": "Fasad",
+    "slot": "komB.front",
+    "palette": "front"
+   },
+   {
+    "label": "Korpus",
+    "slot": "komB.body",
+    "palette": "wood"
+   }
+  ],
+  "view": {
+   "angle": -20,
+   "free": false
+  },
+  "keywords": "комод"
+ },
+ {
+  "id": "komC",
+  "sku": "NAMUNA-047",
+  "department": "bedroom",
+  "zone": "komod",
+  "name": "Komod 6 tortmali, 150 sm",
+  "price": 1650000,
+  "size": [150, 45, 72],
+  "text": "Past va keng",
+  "material": "LDSP 16 mm, kromka 1 mm",
+  "stock": 15,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Fasad",
+    "slot": "komC.front",
+    "palette": "front"
+   },
+   {
+    "label": "Korpus",
+    "slot": "komC.body",
+    "palette": "wood"
+   }
+  ],
+  "view": {
+   "angle": -22,
+   "free": false
+  },
+  "keywords": "комод"
+ },
+ {
+  "id": "vase",
+  "sku": "NAMUNA-048",
+  "department": "accessories",
+  "zone": "acc",
+  "name": "Guldonlar, 3 talik",
+  "price": 290000,
+  "size": [54, 32, 35],
+  "text": "Uch xil balandlikda",
+  "material": "Keramika",
+  "stock": 6,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Rang",
+    "slot": "vase.cer",
+    "palette": "stone"
+   }
+  ],
+  "view": {
+   "angle": 15,
+   "free": true
+  }
+ },
+ {
+  "id": "boxes",
+  "sku": "NAMUNA-049",
+  "department": "accessories",
+  "zone": "acc",
+  "name": "Saqlash qutilari, 3 talik",
+  "price": 240000,
+  "size": [39, 29, 51],
+  "text": "Qopqoqli, bir-birining ustiga teriladi",
+  "material": "Mato, karton karkas",
+  "stock": 4,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Mato",
+    "slot": "boxes.fab",
+    "palette": "fab"
+   }
+  ],
+  "view": {
+   "angle": 25,
+   "free": true
+  }
+ },
+ {
+  "id": "tlamp",
+  "sku": "NAMUNA-050",
+  "department": "accessories",
+  "zone": "acc",
+  "name": "Stol chirog‘i",
+  "price": 320000,
+  "size": [32, 32, 47],
+  "text": "Yumshoq yorug‘lik beradi",
+  "material": "Keramika asos, mato qalpoq",
+  "stock": 12,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Asos",
+    "slot": "tlamp.base",
+    "palette": "metal"
+   }
+  ],
+  "view": {
+   "angle": 15,
+   "free": true
+  }
+ },
+ {
+  "id": "mirr",
+  "sku": "NAMUNA-051",
+  "department": "accessories",
+  "zone": "acc",
+  "name": "Stol ko‘zgusi",
+  "price": 210000,
+  "size": [54, 10, 57],
+  "text": "Yumaloq, ingichka ramkali",
+  "material": "Ko‘zgu, metall ramka",
+  "stock": 7,
+  "deliveryDays": 2,
+  "options": [
+   {
+    "label": "Ramka",
+    "slot": "mirr.fr",
+    "palette": "metal"
+   }
+  ],
+  "view": {
+   "angle": 20,
+   "free": false
+  }
+ }
+]

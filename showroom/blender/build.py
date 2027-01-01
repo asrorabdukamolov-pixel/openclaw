@@ -35,6 +35,7 @@ MATS = {
  'wHall': ('c8c0b3', .92, 0, ''), 'wZal': ('b4bab0', .92, 0, ''), 'wKit': ('e7ddcd', .92, 0, ''), 'wBed': ('93767b', .92, 0, ''), 'wKid': ('b9cdd2', .92, 0, ''), 'wOff': ('7c8f9c', .92, 0, ''),
  'panA.pan': ('b98d5f', .5, 0, 'wood'), 'panB.pan': ('6b4a33', .5, 0, 'wood'), 'panC.pan': ('efece6', .18, 0, 'marble'), 'panD.pan': ('b9ab98', .95, 0, 'weave'), 'panE.pan': ('f2f0ec', .6, 0, ''),
  'pufA.fab': ('a4552f', .95, 0, 'boucle'), 'pufB.fab': ('5d6b57', .95, 0, 'weave'), 'pufC.fab': ('e6dccb', .95, 0, 'boucle'), 'pufD.fab': ('3f5670', .95, 0, 'weave'),
+ 'vase.cer': ('ece7df', .35, 0, ''), 'boxes.fab': ('b7a58e', .9, 0, 'weave'), 'tlamp.base': ('b5694a', .5, 0, ''), 'mirr.fr': ('20201f', .4, 0, ''), 'carton': ('c29a6b', .9, 0, ''), 'beam': ('e08a2e', .55, 0, ''),
 }
 SON, WHT, OAK, WAL = ('d9c3a0', .5, 0, 'wood'), ('f2f0ec', .5, 0, ''), ('b98d5f', .5, 0, 'wood'), ('6b4a33', .5, 0, 'wood')
 for _k, _b, _f in (('A', SON, WHT), ('B', WHT, SON), ('C', WHT, WHT), ('D', OAK, WHT), ('E', WAL, WAL)):
@@ -473,7 +474,7 @@ def panel_mat(pid, kind, w=.64, h=2.5):
         fs = [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(n)]; me = bpy.data.meshes.new('w'); me.from_pydata(vs, [], fs); add(me, m); box(m, (w, .01, h), (0, .006, 0), 0)
 
 # ---------- place everything ----------
-X, Y, H, T, PH = 11, 7, 3.9, .1, 2.7
+X, Y, H, T, PH = 11, 7, 3.9, .1, 2.7; XR = 18   # XR: east wall, wing with accessories and warehouse
 R90 = pi / 2
 hall(); group('hall', 1024, (-10.76, -5.5), R90)
 sofa(); group('sofa', 1024, (-10.38, -1.15), R90)
@@ -504,11 +505,22 @@ for i, k in enumerate('ABCDE'):
         pid = f'tum{k}{int(w_ * 100)}'; tumba(pid, w_, k); lift(.15 if j else 1.22); group(pid, 512, (RX + (i - 2) * .88, RY - .34))
 for i, (pid, w_, h_, n_, c_) in enumerate((('komA', .8, .85, 4, 1), ('komB', 1.2, .8, 3, 2), ('komC', 1.5, .72, 2, 3))): komod(pid, w_, h_, n_, c_); lift(.15); group(pid, 512, (RX + (-1.75, -.45, 1.3)[i], RY + .36), pi)
 puf('pufA', 'round'); lift(.15); group('pufA', 512, (4.0, -1.25)); puf('pufB', 'cube'); lift(.15); group('pufB', 512, (4.65, -1.45)); puf('pufC', 'round'); lift(.42); group('pufC', 512, (4.45, -.72)); puf('pufD', 'cube'); lift(.15); group('pufD', 512, (5.25, -1.0), .5)
-for i, k in enumerate(('slat', 'board', 'marble', 'soft', 'wave')): panel_mat('pan' + 'ABCDE'[i], k); lift(.12); group('pan' + 'ABCDE'[i], 512, (10.9, -5.72 + i * .74), -R90)
+for i, k in enumerate(('slat', 'board', 'marble', 'soft', 'wave')): panel_mat('pan' + 'ABCDE'[i], k); lift(.12); group('pan' + 'ABCDE'[i], 512, (17.9, -5.72 + i * .74), -R90)
+# home accessories on two display tables
+def acc(pid, x, y, z=.76, rot=-R90): lift(z); group(pid, 512, (x, y), rot, solid=False)
+for k_, x, y in ((1.5, 0, 0), (1.05, .26, -.1), (.8, -.2, -.14)): lathe('vase.cer', [(0, 0), (.05 * k_, 0), (.09 * k_, .07 * k_), (.08 * k_, .15 * k_), (.03 * k_, .21 * k_), (.036 * k_, .235 * k_), (.028 * k_, .235 * k_), (0, .17 * k_)], (x, y, 0), 40)
+acc('vase', 13.6, -4.95)
+for i, (w_, d_, h_) in enumerate(((.38, .28, .2), (.32, .24, .17), (.26, .2, .14))):
+    z_ = (0, .2, .37)[i]; box('boxes.fab', (w_, d_, h_ - .03), (0, 0, z_), .012, 3); box('boxes.fab', (w_ + .008, d_ + .008, .03), (0, 0, z_ + h_ - .032), .006, 3); box('brass', (.05, .004, .03), (0, -d_ / 2 - .001, z_ + .08), .002)
+acc('boxes', 13.6, -4.2)
+lathe('tlamp.base', [(0, 0), (.06, 0), (.1, .06), (.095, .15), (.03, .22), (.014, .24), (.014, .31), (0, .31)], (0, 0, 0), 40); lathe('paper', [(.1, .47), (.16, .26), (.157, .26), (.097, .47)], (0, 0, 0), 44); lathe('bulb', [(0, .31), (.03, .33), (.03, .37), (0, .39)], (0, 0, 0), 16)
+acc('tlamp', 13.6, -2.95)
+tube('mirr.fr', [(.26 * cos(a), 0, .3 + .26 * sin(a)) for a in [2 * pi * i / 64 for i in range(64)]], .011, True, seg=8); cyl('mirror', .258, .008, (0, .004, .3), seg=64, rot=(pi / 2, 0, 0), bev=.001); box('mirr.fr', (.2, .1, .03), (0, .02, 0), .008, 3)
+acc('mirr', 13.6, -2.2)
 print('products built', flush=True)
 
 # decor shared by the displays
-plant(-10.5, -6.55, 1.5, 'clay', .8); plant(-10.5, -3.25, 1.8); plant(-10.55, 1.75, 1.6); plant(.0, 6.55, 1.7, 'clay'); plant(7.6, 6.5, 1.7); plant(5.9, .2, 1.9, 'ceramic', 1.15); plant(9.9, -6.4, 1.9, 'clay', 1.1); plant(-5.8, 6.4, 2.0, 'ceramic', 1.2); group('plants', 1024, product=False, solid=False)
+plant(-10.5, -6.55, 1.5, 'clay', .8); plant(-10.5, -3.25, 1.8); plant(-10.55, 1.75, 1.6); plant(.0, 6.55, 1.7, 'clay'); plant(7.6, 6.5, 1.7); plant(5.9, .2, 1.9, 'ceramic', 1.15); plant(17.3, -6.5, 1.9, 'clay', 1.1); plant(-5.8, 6.4, 2.0, 'ceramic', 1.2); group('plants', 1024, product=False, solid=False)
 rug('rugb.fab', 2.7, 2.0); PARTS[-1].matrix_world = Matrix.Translation((-2.1, 4.6, .006)); rug('rugc.fab', 2.4, 1.9); PARTS[-1].matrix_world = Matrix.Translation((6.3, 5.1, .006)); rug('rugc.fab', 2.0, 1.1); PARTS[-1].matrix_world = Matrix.Translation((-9.5, -5.4, .006)) @ Matrix.Rotation(R90, 4, 'Z'); lathe('rugb.fab', [(0, .02), (.78, .02), (.8, .008)], (2.75, 4.9, .004), 64); rug('rugc.fab', .9, .6); PARTS[-1].matrix_world = Matrix.Translation((9.3, 5.75, .006))
 
 art(-10.94, -1.7, 1.5, .62, .84, R90, 0); art(-10.94, -.7, 1.5, .62, .84, R90, 1); art(5.0 - .33, 5.9, 1.3, .6, .8, R90, 1); art(3.3, 6.94, 1.35, .5, .62, 0, 1)
@@ -529,18 +541,36 @@ for i, (x, m, k_) in enumerate(((-3.05, 'clay', 1.3), (-2.8, 'ceramic', 1), (-1.
     lathe(m, [(0, 0), (.05 * k_, 0), (.09 * k_, .07 * k_), (.075 * k_, .15 * k_), (.03 * k_, .2 * k_), (.035 * k_, .22 * k_), (.028 * k_, .22 * k_), (0, .17 * k_)], (x, RY + .24, 1.48), 28)
 # pouf podium, panel podium, wardrobe podium
 lathe('rackw', [(0, 0), (1.14, 0), (1.15, .01), (1.15, .14), (1.14, .15), (0, .15)], (4.6, -1.05, 0), 72); lathe('teal', [(0, .15), (.4, .15), (.405, .16), (.405, .41), (.4, .42), (0, .42)], (4.45, -.72, 0), 56)
-box('rackw', (.34, 3.8, .12), (10.79, -4.24, 0), .006); box('rackw', (.1, 3.8, .1), (10.9, -4.24, 2.64), .004)
+box('rackw', (.34, 3.8, .12), (17.79, -4.24, 0), .006); box('rackw', (.1, 3.8, .1), (17.9, -4.24, 2.64), .004)
 # washing machine and towels for the bathroom display
 box('ceramic', (.6, .56, .85), (8.42, 6.66, 0), .02, 3); tube('steel', [(8.42 + .17 * cos(a), 6.37, .42 + .17 * sin(a)) for a in [2 * pi * i / 40 for i in range(40)]], .018, True); cyl('screen', .16, .02, (8.42, 6.385, .42), seg=40, rot=(pi / 2, 0, 0)); box('black', (.14, .004, .05), (8.55, 6.378, .74), .001)
 for i, c in enumerate(('linen', 'linen2', 'linen')): cushion(c, (.34, .26, .07), (8.42, 6.66, .89 + i * .07), .03, .006, 8, piping=False, seed=i)
-group('decor', 1024, product=False, solid=False)
-META['solids'] += [[5.7, -6.3, 8.1, -5.5], [RX - RW / 2, RY - .62, RX + RW / 2, RY + .62], [3.45, -2.2, 5.75, .1], [5.5, -.2, 6.3, .6], [8.1, 6.3, 8.75, 7], [-6.2, 6, -5.4, 7], [9.5, -6.8, 10.3, -6]]
+# accessory tables, second till, warehouse racks with cartons
+for y in (-4.6, -2.6):
+    box('rackw', (.9, 1.7, .05), (13.6, y, .71), .006); box('floor', (.8, 1.5, .71), (13.6, y, 0), .006, grain=1)
+box('teal', (2.2, .62, 1.0), (9.7, -5.9, 0), .01); box('marble', (2.3, .72, .04), (9.7, -5.9, 1.0), .008, 3); box('black', (.42, .02, .28), (9.3, -5.95, 1.14), .006); box('black', (.14, .12, .1), (9.3, -5.96, 1.04), .006); text('Kassa', 'sign', .3, (9.7, -5.585, .42), rot=(pi / 2, 0, pi))
+group('decor', 1024, product=False, solid=False); rr = random.Random(21)
+for x in (11.75, 14.6, 17.4):
+    for y in (1.1, 3.0, 4.9, 6.8):
+        for dx in (-.4, .4): box('teal', (.07, .07, 3.3), (x + dx, y, 0), .004)
+        for z in (.5, 1.6, 2.7): box('teal', (.8, .03, .03), (x, y, z), 0)
+    for z in (.1, 1.2, 2.3):
+        for dx in (-.4, .4): box('beam', (.05, 5.7, .1), (x + dx, 3.95, z), .003)
+        box('rackb', (.84, 5.7, .02), (x, 3.95, z + .1), 0); y = 1.2
+        while y < 6.3:
+            w_ = rr.uniform(.45, .95); n_ = rr.choice((1, 2, 2, 3)); hh = rr.uniform(.2, .8 / n_ + .05)
+            for k in range(n_):
+                box('carton', (rr.uniform(.66, .78), w_ - .05, hh - .006), (x, y + w_ / 2, z + .122 + k * hh), .006, 2)
+                for sx in (-1, 1): box('paper', (.004, .14, .09), (x + sx * .391, y + w_ / 2, z + .122 + k * hh + hh * .4), 0)
+            y += w_
+group('store', 1024, product=False, solid=False)
+META['solids'] += [[8.5, -6.3, 10.9, -5.5], [13.15, -5.45, 14.05, -3.75], [13.15, -3.45, 14.05, -1.75]] + [[x - .45, 1.05, x + .45, 6.85] for x in (11.75, 14.6, 17.4)]
 # nightstands beside the bed are a product of their own
 tumba('night', .46, 'B'); lathe('ceramic', [(0, 0), (.05, 0), (.085, .05), (.08, .12), (.03, .18), (.014, .2), (.014, .25), (0, .25)], (.06, .04, .5), 32); lathe('paper', [(.09, .4), (.135, .22), (.132, .22), (.087, .4)], (.06, .04, .5), 40); lathe('bulb', [(0, .25), (.03, .27), (.03, .31), (0, .33)], (.06, .04, .5), 16); box('bookC', (.15, .2, .025), (-.1, 0, .5), .002, rot=(0, 0, .2))
 group('night', 512, copies=[(-.84, 6.74, 0), (-3.36, 6.74, 0)])
 
 # ---------- shell ----------
-quad('conc', [(-X, -Y, 0), (X, -Y, 0), (X, Y, 0), (-X, Y, 0)]); group('floor', 1536, product=False, solid=False)
+quad('conc', [(-X, -Y, 0), (XR, -Y, 0), (XR, Y, 0), (-X, Y, 0)]); group('floor', 1536, product=False, solid=False)
 def skin(m, a, b, z0, z1): quad(m, [(*b, z0), (*a, z0), (*a, z1), (*b, z1)])   # visible from the left of a->b
 def wall(x0, y0, x1, y1, mi, mo='white', z1=PH, t=T, solid=True):
     a, b = Vector((x0, y0)), Vector((x1, y1)); d = (b - a).normalized(); n = Vector((-d.y, d.x)) * t / 2
@@ -549,7 +579,7 @@ def wall(x0, y0, x1, y1, mi, mo='white', z1=PH, t=T, solid=True):
     if solid: META['solids'].append([min(x0, x1) - t / 2, min(y0, y1) - t / 2, max(x0, x1) + t / 2, max(y0, y1) + t / 2])
 h = T / 2
 # outer walls, white above the displays
-for a, b in (((-X - h, Y + h), (-X - h, -Y)), ((X + h, -Y), (X + h, Y + h)), ((X + h, Y + h), (-X - h, Y + h))): wall(*a, *b, 'white', 'grey', H, solid=False)
+for a, b in (((-X - h, Y + h), (-X - h, -Y)), ((XR + h, -Y), (XR + h, Y + h)), ((XR + h, Y + h), (-X - h, Y + h))): wall(*a, *b, 'white', 'grey', H, solid=False)
 # left displays (open to +X), back displays (open to -Y): coloured lining 1 cm in front of the outer wall
 def lining(m, a, b, z=PH): skin(m, Vector(a), Vector(b), 0, z); quad('cap', [(*a, z), (*b, z), (b[0] + (0 if a[0] != b[0] else -.02), b[1] + (.02 if a[0] != b[0] else 0), z), (a[0] + (0 if a[0] != b[0] else -.02), a[1] + (.02 if a[0] != b[0] else 0), z)])
 e = .012; LX = -X + e; BY = Y - e; D1 = -7.0; D2 = 3.2
@@ -558,14 +588,14 @@ BX = [(-4.6, .4, 'wBed', 'Yotoqxona'), (.4, 4.6, 'wKid', 'Bolalar'), (4.6, 8, 'w
 for y0, y1, m, n_ in LY: lining(m, (LX, y1), (LX, y0))
 for x0, x1, m, n_ in BX: lining(m, (x1, BY), (x0, BY))
 wall(-X, -3.8, D1, -3.8, 'wZal', 'wHall'); wall(-X, 1.4, D1, 1.4, 'wKit', 'wZal')
-wall(-4.6, Y, -4.6, D2, 'wBed', 'white'); wall(.4, Y, .4, D2, 'wKid', 'wBed'); wall(4.6, Y, 4.6, D2, 'wOff', 'wKid'); wall(8, Y, 8, D2, 'tile', 'wOff')
-quad('ceil', [(-X, Y, H), (X, Y, H), (X, -Y, H), (-X, -Y, H)])
+wall(-4.6, Y, -4.6, D2, 'wBed', 'white'); wall(.4, Y, .4, D2, 'wKid', 'wBed'); wall(4.6, Y, 4.6, D2, 'wOff', 'wKid'); wall(8, Y, 8, D2, 'tile', 'wOff'); wall(X + h, -2.45, X + h, Y, 'white', 'white')
+quad('ceil', [(-X, Y, H), (XR, Y, H), (XR, -Y, H), (-X, -Y, H)])
 # display floors and the painted route
 def fl(m, x0, y0, x1, y1, z=.004): quad(m, [(x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z)]); box_uv(PARTS[-1].data, 1)
 fl('floor', -X, -3.75, D1, 1.35); fl('tilef', -X, 1.45, D1, Y); fl('tilef', -X, -Y, D1, -3.85); fl('floor', -4.55, D2, .35, Y); fl('floor', .45, D2, 4.55, Y); fl('floor', 4.65, D2, 7.95, Y); fl('tilef', 8.05, D2, X, Y)
 def arrow(x, y, a):
     me = bpy.data.meshes.new('a'); me.from_pydata([(-.07, -.42, 0), (.07, -.42, 0), (.07, .1, 0), (-.07, .1, 0), (-.24, .1, 0), (.24, .1, 0), (0, .42, 0)], [], [(0, 1, 2, 3), (4, 5, 6)]); add(me, 'sign', (x, y, .005), (0, 0, a), smooth=False)
-for x, y, a in ((-1.2, -6, 0), (-4.2, -4.2, 1.1), (-5.6, -2.4, 0), (-5.6, .4, 0), (-4.2, 1.5, -R90), (.2, 1.6, -R90), (4.4, 1.6, -R90), (7.3, 1.3, -2.6), (7.7, -1.8, pi), (6.6, -4, 1.9)): arrow(x, y, a)
+for x, y, a in ((-1.2, -6, 0), (-4.2, -4.2, 1.1), (-5.6, -2.4, 0), (-5.6, .4, 0), (-4.2, 1.5, -R90), (.2, 1.6, -R90), (4.4, 1.6, -R90), (7.3, 1.3, -2.6), (7.7, -1.8, pi), (9.4, -3.6, -R90), (12.2, -1.2, 0), (12.2, -5.6, R90)): arrow(x, y, a)
 # hanging section signs
 def sign(s, x, y, rot):
     w_ = .2 * len(s) * .72 + .5
@@ -575,20 +605,21 @@ def sign(s, x, y, rot):
     for o in PARTS[st:]: o.matrix_world = M @ o.matrix_world
 for y0, y1, m, n_ in LY: sign(n_, D1 + .05, (y0 + y1) / 2 if y1 < 6 else 3.6, R90)
 for x0, x1, m, n_ in BX: sign(n_, (x0 + x1) / 2, D2 - .05, 0)
-sign('Shkaflar', 10.0, -.1, -R90); sign('Devor qoplamalari', 10.2, -4.2, -R90); sign('Pufiklar', 4.6, -1.3, 0)
+sign('Shkaflar', 10.0, -.1, -R90); sign('Devor qoplamalari', 17.2, -4.2, -R90); sign('Aksessuarlar', 13.6, -3.6, -R90); sign('Ombor', 14.6, .5, 0); sign('Pufiklar', 4.6, -1.3, 0)
 sk = lambda sx, sy, x, y: box('skirt', (sx, sy, .08), (x, y, 0), .003)
 for y0, y1, *_ in LY: sk(.014, y1 - y0 - T, LX + .007, (y0 + y1) / 2)
 for x0, x1, *_ in BX[:3]: sk(x1 - x0 - T, .014, (x0 + x1) / 2, BY - .007)
 # facade
 def fb(*a, **k): return box('frame', *a, **k)
-FX = (-11, -9, -7, -5, -3, -1.1, 1.1, 3, 5, 7, 9, 11)
+FX = (-11, -9, -7, -5, -3, -1.1, 1.1, 3, 5, 7, 9, 11, 13.3, 15.6, 18)
 for x in FX: fb((.06, .1, 3.05), (x, -Y, 0), .004)
-fb((22.1, .1, .06), (0, -Y, 3.0), .004)
-for s_ in (-1, 1): fb((9.9, .1, .07), (s_ * 6.05, -Y, 0), .004)
-box('teal', (22.4, .22, .9), (0, -Y - .03, 3.06), .008); text('Express Market', 'sign', .62, (0, -Y - .155, 3.29), ext=.02)
+fb((29.1, .1, .06), (3.5, -Y, 3.0), .004)
+fb((9.9, .1, .07), (-6.05, -Y, 0), .004); fb((16.9, .1, .07), (9.55, -Y, 0), .004)
+box('teal', (29.4, .22, .9), (3.5, -Y - .03, 3.06), .008); text('Express Market', 'sign', .62, (0, -Y - .155, 3.29), ext=.02)
 group('arch', 2048, product=False, solid=False)
 for x in (-9, -5.7, 2.5, 7.6): box('glow', (.05, 9, .02), (x, -1.2, H - .03), 0)
 for y in (-4.2, 1.7): box('glow', (6, .05, .02), (-1.6, y, H - .03), 0)
+for x in (13.3, 15.9): box('glow', (.05, 11, .02), (x, 0, H - .03), 0)
 for x in (-2.1, 2.5, 6.3, 9.5): box('glow', (1.6, .05, .02), (x, 4.9, H - .03), 0)
 group('glow', 0, product=False, solid=False)
 for a, b in zip(FX, FX[1:]):
@@ -600,8 +631,8 @@ for s_ in (-1, 1):
     box('glass', (1.02, .01, 2.88), (s_ * .545, -Y + .09, .05), 0); box('steel', (.02, .03, .6), (s_ * .1, -Y + .06, .9), .008); group('doorL' if s_ < 0 else 'doorR', 0, product=False, solid=False)
 # outside
 quad('pave', [(-32, -32, -.12), (32, -32, -.12), (32, 32, -.12), (-32, 32, -.12)]); group('ground', 1024, product=False, solid=False)
-box('kerb', (22.9, 14.9, .11), (0, 0, -.124), .02); box('kerb', (22.9, 2.2, .11), (0, -8.4, -.12), .02); box('black', (2.0, .9, .012), (0, -7.75, -.01), .003)
-for x in (-9.6, -6, -3, 3, 6, 9.6):
+box('kerb', (29.9, 14.9, .11), (3.5, 0, -.124), .02); box('kerb', (29.9, 2.2, .11), (3.5, -8.4, -.12), .02); box('black', (2.0, .9, .012), (0, -7.75, -.01), .003)
+for x in (-9.6, -6, -3, 3, 6, 9.6, 13, 16.4):
     box('kerb', (1.1, 1.1, .34), (x, -8.75, -.01), .02, 3); box('soil', (.96, .96, .02), (x, -8.75, .32), 0); tube('bark', [(x, -8.75, .3), (x + .03, -8.73, 1.0), (x, -8.75, 1.75)], .035, seg=8)
     r = random.Random(int(x * 10))
     for k in range(8):
@@ -612,7 +643,7 @@ print('tris', sum(len(p.vertices) - 2 for o in GROUPS for p in o.data.polygons),
 # ---------- light ----------
 w = bpy.data.worlds.new('w'); S.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.86, .93, 1, 1); w.node_tree.nodes['Background'].inputs[1].default_value = .62
 l = bpy.data.lights.new('sun', 'SUN'); l.energy = 2.3; l.angle = radians(2.5); l.color = (1, .95, .88); so = bpy.data.objects.new('sun', l); S.collection.objects.link(so); so.rotation_euler = (radians(52), 0, radians(-32))
-for x, y, sx, sy, e in ((-8.9, -5.4, 2.6, 2.6, 62), (-8.8, -1.2, 3, 4, 92), (-8.8, 4.2, 3, 4.4, 98), (-2.1, 4.9, 4, 3, 92), (2.5, 4.9, 3.4, 3, 80), (6.3, 4.9, 2.8, 3, 74), (9.5, 4.9, 2.4, 3, 62), (-1.2, -3.1, 6.5, 2.4, 105), (-1.2, 1.3, 7, 2, 90), (4.6, -1.5, 2.4, 3.5, 62), (9, 0, 1.6, 5, 72), (9, -4.4, 1.8, 3.6, 60), (-5.6, -1, 1.2, 9, 62), (3.5, -5.5, 8, 1.6, 50)):
+for x, y, sx, sy, e in ((-8.9, -5.4, 2.6, 2.6, 62), (-8.8, -1.2, 3, 4, 92), (-8.8, 4.2, 3, 4.4, 98), (-2.1, 4.9, 4, 3, 92), (2.5, 4.9, 3.4, 3, 80), (6.3, 4.9, 2.8, 3, 74), (9.5, 4.9, 2.4, 3, 62), (-1.2, -3.1, 6.5, 2.4, 105), (-1.2, 1.3, 7, 2, 90), (4.6, -1.5, 2.4, 3.5, 62), (9, 0, 1.6, 5, 72), (9, -4.4, 1.8, 3.6, 60), (-5.6, -1, 1.2, 9, 62), (3.5, -5.5, 8, 1.6, 50), (14, -3.6, 4, 4, 92), (17, -4.3, 1.4, 4, 46), (13.3, 3.8, 1.4, 5, 62), (15.9, 3.8, 1.4, 5, 62)):
     l = bpy.data.lights.new('a', 'AREA'); l.shape = 'RECTANGLE'; l.size = sx; l.size_y = sy; l.energy = e; l.color = (1, .985, .96); o = bpy.data.objects.new('a', l); S.collection.objects.link(o); o.location = (x, y, H - .06); o.visible_camera = False; o.visible_glossy = False
 S.render.engine = 'CYCLES'; S.cycles.device = 'CPU'; S.cycles.max_bounces = 6; S.cycles.diffuse_bounces = 5; S.cycles.sample_clamp_indirect = 4; S.cycles.use_fast_gi = False
 S.view_settings.view_transform = 'Standard'
@@ -624,7 +655,7 @@ def cam(loc, look, lens=20):
     c = bpy.data.cameras.new('c'); c.lens = lens; o = bpy.data.objects.new('c', c); S.collection.objects.link(o); o.location = loc; o.rotation_euler = (Vector(look) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); S.camera = o; return o
 if PREVIEW:
     S.render.resolution_x, S.render.resolution_y = 800, 500; S.cycles.samples = 24; S.cycles.use_denoising = True
-    for i, (a, b, le) in enumerate((((0, -5.8, 1.55), (-1.6, 0, 1.2), 18), ((-5.3, -1.8, 1.5), (-10, -1, .9), 20), ((-5.4, 2, 1.5), (-10.3, 4.6, 1), 20), ((-5.7, -5.2, 1.5), (-10.8, -5.5, 1), 22), ((-1.2, .5, 1.5), (-2.2, 5.6, .8), 20), ((3, .6, 1.5), (2.5, 6, .8), 20), ((7.2, 1.4, 1.5), (8.2, 6.5, .9), 20), ((6.4, -2.2, 1.5), (10.8, -1.6, 1.1), 18), ((-1.2, -4.4, 1.5), (-1.2, -1.1, 1.05), 22), ((5.2, -3.4, 1.5), (-1.2, 4, .9), 18))):
+    for i, (a, b, le) in enumerate((((0, -5.8, 1.55), (-1.6, 0, 1.2), 18), ((-5.3, -1.8, 1.5), (-10, -1, .9), 20), ((-5.4, 2, 1.5), (-10.3, 4.6, 1), 20), ((-5.7, -5.2, 1.5), (-10.8, -5.5, 1), 22), ((-1.2, .5, 1.5), (-2.2, 5.6, .8), 20), ((3, .6, 1.5), (2.5, 6, .8), 20), ((7.2, 1.4, 1.5), (8.2, 6.5, .9), 20), ((6.4, -2.2, 1.5), (10.8, -1.6, 1.1), 18), ((-1.2, -4.4, 1.5), (-1.2, -1.1, 1.05), 22), ((8.6, -3.6, 1.5), (14, -2.6, 1), 18), ((13.2, -.6, 1.6), (13.4, 5, 1.3), 18), ((6, -20, 14), (3.5, 0, 0), 24))):
         if arg('--only') and str(i) not in arg('--only').split(','): continue
         cam(a, b, le); S.render.filepath = f'{PREVIEW}{i}.png'; bpy.ops.render.render(write_still=True)
     sys.exit()
@@ -679,8 +710,13 @@ for o in GROUPS: o.data.uv_layers.active = o.data.uv_layers['UVMap']; o.data.uv_
 for m in bpy.data.materials:
     nd = m.node_tree.nodes.get('BK')
     if nd: m.node_tree.nodes.remove(nd)
-for q in C.view_layer.objects: q.select_set(q in GROUPS)
-bpy.ops.export_scene.gltf(filepath=OUT + '/scene_raw.glb', export_format='GLB', use_selection=True, export_apply=False, export_yup=True, export_animations=False, export_image_format='NONE')
+CHUNKS = {'hall': ['hall'], 'zal': ['sofa', 'arm', 'coffee', 'tv', 'lamp', 'rug'], 'kitchen': ['kitchen', 'table', 'chair', 'pend'], 'bed': ['bed', 'bench', 'night'], 'kids': ['kbed', 'kdesk', 'kshelf'], 'office': ['shelf', 'desk', 'ochair'], 'bath': ['van', 'penal'],
+          'ward': ['ward2', 'ward3', 'ward4'], 'walls': ['pan' + c for c in 'ABCDE'], 'puf': ['puf' + c for c in 'ABCD'], 'tumba': [f'tum{k}{w}' for k in 'ABCDE' for w in (40, 50)], 'komod': ['komA', 'komB', 'komC'], 'acc': ['vase', 'boxes', 'tlamp', 'mirr']}
+used = {n for v in CHUNKS.values() for n in v}; CHUNKS['shell'] = [o.name for o in GROUPS if o.name not in used]
+for cid, names in CHUNKS.items():
+    for q in C.view_layer.objects: q.select_set(q.name in names and q in GROUPS)
+    bpy.ops.export_scene.gltf(filepath=f'{OUT}/chunk_{cid}.glb', export_format='GLB', use_selection=True, export_apply=False, export_yup=True, export_animations=False, export_image_format='NONE')
+META['chunks'] = CHUNKS
 META['mats'] = {k: {'c': v[0], 'r': v[1], 'm': v[2], 't': v[3]} for k, v in MATS.items()}; META['range'] = RANGE; META['envRange'] = 6; META['lm'] = [o.name for o in GROUPS if o['lm']]
 json.dump(META, open(OUT + '/scene.json', 'w'), separators=(',', ':'))
 print('done', flush=True)

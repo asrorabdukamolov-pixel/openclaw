@@ -1,0 +1,364 @@
+{
+ "name": "Express Market",
+ "start": "tumba",
+ "checkoutZone": "cash",
+ "departments": [
+  {
+   "id": "living",
+   "name": "Yashash xonasi"
+  },
+  {
+   "id": "kitchen",
+   "name": "Oshxona"
+  },
+  {
+   "id": "bedroom",
+   "name": "Yotoqxona"
+  },
+  {
+   "id": "kids",
+   "name": "Bolalar"
+  },
+  {
+   "id": "office",
+   "name": "Ofis"
+  },
+  {
+   "id": "hallway",
+   "name": "Prixojka"
+  },
+  {
+   "id": "bath",
+   "name": "Sanuzel"
+  },
+  {
+   "id": "walls",
+   "name": "Devor qoplamalari"
+  },
+  {
+   "id": "accessories",
+   "name": "Aksessuarlar"
+  }
+ ],
+ "zones": [
+  {
+   "id": "hall",
+   "name": "Prixojka",
+   "eye": [-5.9, 4.9],
+   "look": [-10.5, 0.95, 5.5],
+   "box": [-10.9, -5.2, 3.9, 6.8]
+  },
+  {
+   "id": "zal",
+   "name": "Zal",
+   "eye": [-5.2, 1.9],
+   "look": [-9.8, 0.85, 1.1],
+   "box": [-10.9, -5, -1.25, 3.65]
+  },
+  {
+   "id": "kitchen",
+   "name": "Oshxona",
+   "eye": [-5.4, -2],
+   "look": [-10, 0.95, -4.5],
+   "box": [-10.9, -4.9, -6.9, -1.55]
+  },
+  {
+   "id": "bed",
+   "name": "Yotoqxona",
+   "eye": [-1.3, -0.3],
+   "look": [-2.2, 0.75, -5.6],
+   "box": [-4.45, 0.25, -6.9, 0.3]
+  },
+  {
+   "id": "kids",
+   "name": "Bolalar",
+   "eye": [3, -0.5],
+   "look": [2.5, 0.75, -5.8],
+   "box": [0.55, 4.45, -6.9, 0.2]
+  },
+  {
+   "id": "office",
+   "name": "Ish burchagi",
+   "eye": [5.9, -1],
+   "look": [6.35, 0.85, -5.9],
+   "box": [4.75, 7.85, -6.9, -0.4]
+  },
+  {
+   "id": "bath",
+   "name": "Sanuzel",
+   "eye": [9, -2.3],
+   "look": [9.5, 1, -6.6],
+   "box": [8.15, 10.9, -6.9, -1.5]
+  },
+  {
+   "id": "ward",
+   "name": "Shkaflar",
+   "eye": [6.9, -0.6],
+   "look": [10.6, 1.15, -0.3],
+   "box": [6.4, 10.9, -2.9, 2.7]
+  },
+  {
+   "id": "walls",
+   "name": "Devor qoplamalari",
+   "eye": [14.9, 4.6],
+   "look": [17.9, 1.3, 4.25],
+   "box": [14.3, 17.85, 2, 6.7]
+  },
+  {
+   "id": "puf",
+   "name": "Pufiklar",
+   "eye": [3.9, 4.3],
+   "look": [4.6, 0.55, 1],
+   "box": [2, 7.4, -1.6, 5]
+  },
+  {
+   "id": "tumba",
+   "name": "Tumbalar",
+   "eye": [-1.2, 4.5],
+   "look": [-1.2, 1.05, 1.1],
+   "box": [-4.6, 2.2, 1.2, 6.5]
+  },
+  {
+   "id": "komod",
+   "name": "Komodlar",
+   "eye": [-1.2, -2.3],
+   "look": [-1.2, 0.75, 1],
+   "box": [-4.4, 2, -3, 1]
+  },
+  {
+   "id": "acc",
+   "name": "Aksessuarlar",
+   "eye": [11.3, 3.5],
+   "look": [13.7, 0.85, 3.6],
+   "box": [11.3, 17.5, 0.3, 6.7]
+  },
+  {
+   "id": "cash",
+   "name": "Kassa",
+   "eye": [5.6, 3.6],
+   "look": [6.9, 1, 5.9],
+   "box": [3, 9, 2, 6]
+  },
+  {
+   "id": "store",
+   "name": "Ombor",
+   "eye": [13.2, 0.5],
+   "look": [13.4, 1.3, -5],
+   "box": [11.3, 17.8, -6.8, 0.9]
+  }
+ ],
+ "route": {
+  "nodes": [
+   [0, 6.2],
+   [-1.2, 4.3],
+   [-5.3, 4.5],
+   [-5.4, 1],
+   [-5.3, -1.7],
+   [-1.2, -1.6],
+   [2.5, -1.4],
+   [6.9, -1.4],
+   [9, -2.7],
+   [7.6, 0.9],
+   [7.4, 3.7],
+   [3.4, 4.2],
+   [2.5, 1.4],
+   [11.9, 3.6],
+   [12.3, 0.9],
+   [13.2, 0.6],
+   [15.3, 0.7],
+   [15.2, 4.5],
+   [13.3, -3]
+  ],
+  "links": [
+   [0, 1],
+   [0, 11],
+   [1, 2],
+   [2, 3],
+   [3, 4],
+   [4, 5],
+   [5, 6],
+   [6, 7],
+   [7, 8],
+   [7, 9],
+   [9, 10],
+   [10, 11],
+   [11, 1],
+   [11, 12],
+   [12, 6],
+   [10, 13],
+   [9, 13],
+   [13, 14],
+   [14, 15],
+   [15, 16],
+   [16, 17],
+   [15, 18]
+  ]
+ },
+ "palettes": {
+  "fab": [
+   [
+    "Qum",
+    "b9ab98"
+   ],
+   [
+    "Sut",
+    "e6dccb"
+   ],
+   [
+    "Terrakota",
+    "a4552f"
+   ],
+   [
+    "Zaytun",
+    "5d6b57"
+   ],
+   [
+    "Dengiz",
+    "3f5670"
+   ],
+   [
+    "Bordo",
+    "7c2f3b"
+   ],
+   [
+    "Kulrang",
+    "8a8a8a"
+   ],
+   [
+    "Antratsit",
+    "3b3c40"
+   ]
+  ],
+  "wood": [
+   [
+    "Oq",
+    "f2f0ec"
+   ],
+   [
+    "Sonoma eman",
+    "d9c3a0"
+   ],
+   [
+    "Eman",
+    "b98d5f"
+   ],
+   [
+    "Yong‘oq",
+    "6b4a33"
+   ],
+   [
+    "Venge",
+    "38291f"
+   ],
+   [
+    "Kulrang",
+    "8b8d8e"
+   ]
+  ],
+  "front": [
+   [
+    "Oq",
+    "f2f0ec"
+   ],
+   [
+    "Sonoma eman",
+    "d9c3a0"
+   ],
+   [
+    "Eman",
+    "b98d5f"
+   ],
+   [
+    "Yong‘oq",
+    "6b4a33"
+   ],
+   [
+    "Venge",
+    "38291f"
+   ],
+   [
+    "Kulrang",
+    "8b8d8e"
+   ],
+   [
+    "Zaytun",
+    "7f8f84"
+   ],
+   [
+    "Havorang",
+    "a9c0cb"
+   ]
+  ],
+  "metal": [
+   [
+    "Qora",
+    "20201f"
+   ],
+   [
+    "Xantal",
+    "d9a441"
+   ],
+   [
+    "Oq",
+    "efece6"
+   ],
+   [
+    "Yashil",
+    "4c6a5a"
+   ],
+   [
+    "Bordo",
+    "7c2f3b"
+   ]
+  ],
+  "rug": [
+   [
+    "Qum",
+    "cfc4b2"
+   ],
+   [
+    "Kulrang",
+    "a7a8a8"
+   ],
+   [
+    "Terrakota",
+    "b57a5c"
+   ],
+   [
+    "Ko‘k",
+    "6d8299"
+   ]
+  ],
+  "stone": [
+   [
+    "Oq",
+    "efece6"
+   ],
+   [
+    "Bej",
+    "dccfb9"
+   ],
+   [
+    "Kulrang",
+    "a9a9a7"
+   ],
+   [
+    "Qora",
+    "35363a"
+   ]
+  ]
+ },
+ "promos": {
+  "YANGI10": 10
+ },
+ "payments": [
+  {
+   "id": "cash",
+   "name": "Yetkazilganda naqd"
+  },
+  {
+   "id": "card",
+   "name": "Yetkazilganda karta orqali"
+  }
+ ]
+}
