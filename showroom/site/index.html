@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<title>Maskan 3D showroom</title>
+<meta name="claude:search" content="Kirib yuriladigan 3D mebel saloni: a walk-through 3D furniture showroom in Uzbek. Visitors enter a cutaway store, glide between living room, dining, bedroom and office, tap furniture to orbit it, change fabric and wood colours, see dimensions, add to a cart and get a receipt. Warm realistic baked lighting with white and burgundy panels. Also known as a virtual store, product configurator or virtual tour.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head><body data-mode="load">
+<canvas id="view" aria-label="3D mebel saloni"></canvas>
+<div id="spots"></div><div id="dims" hidden><i></i><i></i><i></i></div>
+
+<header>
+  <button id="home" class="logo" aria-label="Salonni tepadan ko‘rish">Maskan</button>
+  <nav id="zones" aria-label="Bo‘limlar"></nav>
+  <div class="right"><button id="openCat" class="pill">Katalog</button><button id="openCart" class="pill cart">Savat <b id="count">0</b></button></div>
+</header>
+
+<section id="intro">
+  <h1>Ichiga kirib ko‘riladigan mebel saloni</h1>
+  <p>Xonalar bo‘ylab yuring, mebelni aylantirib ko‘ring, rangini almashtiring.</p>
+  <div id="load" role="status"><span id="loadText">Salon ochilmoqda</span><div><i id="bar"></i></div></div>
+  <button id="enter" class="main" hidden>Ichkariga kirish</button>
+  <small>Namuna: nom, narx va o‘lchamlar misol uchun berilgan.</small>
+</section>
+
+<p id="hint" hidden></p>
+
+<aside id="card" aria-live="polite" hidden>
+  <button class="x" id="closeCard" aria-label="Yopish">×</button>
+  <h2 id="cName"></h2><p id="cText"></p>
+  <div id="cOpts"></div>
+  <button id="cDims" class="line" aria-pressed="false"><span>O‘lchami</span><span id="cSize"></span></button>
+  <div class="buy"><strong id="cPrice"></strong><button id="add" class="main">Savatga</button></div>
+  <div class="step"><button id="prev">Oldingisi</button><button id="next">Keyingisi</button></div>
+</aside>
+
+<dialog id="cart"><div class="head"><h2>Savat</h2><button class="x" data-close aria-label="Yopish">×</button></div>
+  <div id="items"></div><div class="total"><span>Jami</span><strong id="sum"></strong></div><button id="order" class="main">Buyurtma berish</button></dialog>
+<dialog id="cat"><div class="head"><h2>Katalog</h2><button class="x" data-close aria-label="Yopish">×</button></div><div id="chips"></div><div id="grid"></div></dialog>
+<dialog id="receipt"><div id="paper"></div><div class="two"><button id="copy" class="main">Buyurtmani nusxalash</button><button id="again" class="pill">Salonga qaytish</button></div></dialog>
+<script type="module" src="app.js"></script>
+</body></html>
