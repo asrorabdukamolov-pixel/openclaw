@@ -12,7 +12,7 @@ function Plan({ big }: { big?: boolean }) {
     <rect x="-11" y="-7" width="29" height="14" fill="#fff" stroke="#55504d" strokeWidth=".18" />
     {store.zones.map(z => { const [x0, x1, y0, y1] = z.box, on = z.id === zone; return z.id === 'komod' ? null : <rect key={z.id} x={x0} y={y0} width={x1 - x0} height={y1 - y0} fill={on ? '#bfe3e5' : '#f3f1ee'} onClick={() => { set({ panel: null }); toZone(z.id); }} className={big ? 'cursor-pointer' : ''} />; })}
     {meta.solids.map(([a, b, c, d], i) => <rect key={i} x={a} y={-d} width={c - a} height={d - b} fill={Math.min(c - a, d - b) < 0.12 ? '#55504d' : '#c4beb7'} pointerEvents="none" />)}
-    {big && store.zones.filter(z => z.id !== 'komod').map(z => <text key={z.id} x={(z.box[0] + z.box[1]) / 2} y={z.id === 'cash' ? 5 : (z.box[2] + z.box[3]) / 2 + (z.id === 'puf' ? 2 : 0)} textAnchor="middle" fontSize=".62" fontWeight="600" fill="#231f1e" stroke="#fff" strokeWidth=".16" paintOrder="stroke" pointerEvents="none">{z.name}</text>)}
+    {big && store.zones.filter(z => !['komod', 'kirish'].includes(z.id)).map(z => <text key={z.id} x={(z.box[0] + z.box[1]) / 2} y={z.id === 'cash' ? 5 : (z.box[2] + z.box[3]) / 2 + (z.id === 'puf' ? 2 : 0)} textAnchor="middle" fontSize=".62" fontWeight="600" fill="#231f1e" stroke="#fff" strokeWidth=".16" paintOrder="stroke" pointerEvents="none">{z.name}</text>)}
     <g ref={me}><path d="M0 0 -1.5 -2.9A3.3 3.3 0 0 1 1.5 -2.9Z" fill="#00737d" opacity=".28" /><circle r={big ? 0.38 : 0.55} fill="#00737d" stroke="#fff" strokeWidth=".16" /></g>
   </svg>;
 }

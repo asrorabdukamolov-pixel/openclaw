@@ -20,7 +20,7 @@ export function Intro() {
   return <section className="intro">
     <h1>Ichiga kirib ko‘riladigan mebel do‘koni</h1><p>Yo‘laklar bo‘ylab yuring, mebelni aylantiring, rangini tanlang va buyurtma bering.</p>
     {error ? <p role="alert" className="font-semibold text-red-800">{error}</p> : mode === 'load' ? <div role="status"><span>Do‘kon ochilmoqda</span><div className="bar"><i style={{ transform: `scaleX(${p})` }} /></div></div>
-      : <div className="flex flex-wrap gap-2"><button id="enter" className="main" onClick={() => toZone(store.start)}>Do‘konga kirish</button><button id="quick" className="pill h-12!" onClick={() => set({ panel: 'shop' })}>Tezkor katalog</button></div>}
+      : <div className="flex flex-wrap gap-2"><button id="enter" className="main" onClick={() => toZone(store.start)}>Do‘konga kirish</button><button id="quick" className="pill h-12! bg-stone-100!" onClick={() => set({ panel: 'shop' })}>Tezkor katalog</button></div>}
     <small>Namuna: mahsulotlar, narxlar va qoldiq misol uchun berilgan.</small>
   </section>;
 }

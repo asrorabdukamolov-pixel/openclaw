@@ -14,7 +14,7 @@ button { cursor: pointer; touch-action: manipulation; }
   .badge { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: var(--teal); color: #fff; font-size: 13px; }
   .main { min-height: 48px; padding: 0 24px; border-radius: 12px; background: var(--teal); color: #fff; font-weight: 600; } .main:hover { background: #005c64; } .main:disabled { opacity: .45; }
   nav { order: 3; flex: 0 1 auto; margin: 0 auto; max-width: 100%; display: flex; overflow-x: auto; scrollbar-width: none; padding: 4px; border-radius: 14px; background: #fff; }
-  nav button { flex: none; height: 44px; padding: 0 13px; border-radius: 10px; font-size: 15px; font-weight: 500; } nav button[aria-current=true] { background: var(--teal); color: #fff; }
+  nav button { flex: none; height: 44px; padding: 0 11px; border-radius: 10px; font-size: 14px; font-weight: 500; } nav button[aria-current=true] { background: var(--teal); color: #fff; }
   .x { width: 44px; height: 44px; border-radius: 12px; font-size: 26px; line-height: 1; } .x:hover { background: #f3f1ee; }
   .link { min-height: 44px; padding: 0 8px; font-size: 15px; color: #5d5754; text-align: left; } .link:hover { color: var(--ink); }
   .tool { flex: 1; min-height: 44px; padding: 4px 10px; border-radius: 12px; background: #f3f1ee; font-size: 15px; font-weight: 500; line-height: 1.2; } .tool[aria-pressed=true], .chip[aria-pressed=true] { background: var(--ink); color: #fff; }

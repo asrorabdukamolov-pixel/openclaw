@@ -70,10 +70,12 @@ function useControls(box: React.RefObject<HTMLDivElement | null>, cam: React.Ref
   }, [box, cam]);
 }
 
+const KEY_ZONES = ['zal', 'kitchen', 'bed', 'tumba', 'cash', 'store'];   // a phone has no room for every label
 function Labels() {
   const mode = useStore(s => s.mode), moving = useStore(s => s.moving), zone = useStore(s => s.zone), dims = useStore(s => s.dims), item = useStore(s => s.item);
+  const small = innerWidth < 760;
   return <div className="labels">
-    {mode === 'overview' && !moving && store.zones.filter(z => z.id !== 'komod').map(z => <button key={z.id} className="tag" ref={label(z.id, new THREE.Vector3(Math.min(16, Math.max(-9, z.look[0])), 2.3, Math.min(5.9, z.look[2])))} onClick={() => toZone(z.id)}>{z.name}</button>)}
+    {mode === 'overview' && !moving && store.zones.filter(z => !['komod', 'kirish'].includes(z.id) && (!small || KEY_ZONES.includes(z.id))).map(z => <button key={z.id} className="tag" ref={label(z.id, new THREE.Vector3(Math.min(16, Math.max(-9, z.look[0])), 2.3, Math.min(5.9, z.look[2])))} onClick={() => toZone(z.id)}>{z.name}</button>)}
     {mode === 'walk' && !moving && products.filter(p => p.zone === zone).map(p => { const a = places[p.id]; return <button key={p.id} className="dot" aria-label={p.name} ref={label(p.id, new THREE.Vector3(a.c.x, p.id === 'rug' ? 0.05 : p.id === 'pend' ? a.low + 0.25 : a.low + (a.top - a.low) * 0.62, a.c.z + (p.id === 'rug' ? 0.95 : 0)))} onClick={() => void toItem(p.id)}><i /><span>{p.name}</span></button>; })}
     {dims && item && product(item).size.map((v, i) => <b key={i} className="dim" ref={label(`dim${i}`, new THREE.Vector3(0, -99, 0))}>{v} sm</b>)}
   </div>;

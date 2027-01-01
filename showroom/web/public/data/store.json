@@ -1,6 +1,6 @@
 {
  "name": "Express Market",
- "start": "tumba",
+ "start": "kirish",
  "checkoutZone": "cash",
  "departments": [
   {
@@ -41,6 +41,13 @@
   }
  ],
  "zones": [
+  {
+   "id": "kirish",
+   "name": "Kirish",
+   "eye": [3.4, 6.2],
+   "look": [-2.2, 1.25, -2.5],
+   "box": [-1.5, 3, 5.2, 6.7]
+  },
   {
    "id": "hall",
    "name": "Prixojka",

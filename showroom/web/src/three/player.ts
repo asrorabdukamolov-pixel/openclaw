@@ -46,7 +46,7 @@ function pose(): Pose {
     return { ...aim(t.clone().addScaledVector(d, max(0.4, r)), t), fov: 42 };
   }
   if (s.mode === 'walk') return { p: new V3(walk.x, EYE, walk.z), yaw: walk.yaw, pitch: walk.pitch, fov: clamp((2 * Math.atan(Math.tan(0.625) / (W / H)) * 180) / PI, 46, 74) };
-  const wide = W > 760, r = (wide ? max(34, 50 / (W / H)) : 46 / max(0.6, W / H) * 0.78) * over.k, t = new V3(wide ? 1.2 : 3.5, 0, wide ? 1 : 3), p = new V3(sin(over.az) * cos(over.el), sin(over.el), cos(over.az) * cos(over.el)).multiplyScalar(r).add(t);
+  const wide = W > 760, r = (wide ? max(37, 63 / (W / H)) : (46 / max(0.6, W / H)) * 0.84) * over.k, t = new V3(wide ? 1.4 : 3.5, 0, wide ? 1.6 : 4), p = new V3(sin(over.az) * cos(over.el), sin(over.el), cos(over.az) * cos(over.el)).multiplyScalar(r).add(t);
   return { ...aim(p, t), fov: wide ? 34 : 44 };
 }
 function go(pts: THREE.Vector3[], sec: number, done?: () => void) {
@@ -94,7 +94,7 @@ export function update(dt: number): boolean {
     if (hypot(walk.vx, walk.vz) > 0.01) {
       busy = true; const nx = walk.x + walk.vx * dt, nz = walk.z + walk.vz * dt;   // slide along whatever is in the way
       if (!blocked(nx, nz)) { walk.x = nx; walk.z = nz; } else if (!blocked(nx, walk.z)) { walk.x = nx; walk.vz = 0; if (target && abs(target.x - nx) < 0.1) target = null; } else if (!blocked(walk.x, nz)) { walk.z = nz; walk.vx = 0; if (target && abs(target.z - nz) < 0.1) target = null; } else { walk.vx = walk.vz = 0; target = null; }
-      const hx = walk.x + sin(walk.yaw) * 1.6, hz = walk.z - cos(walk.yaw) * 1.6, far = (q: Zone) => hypot(hx - clamp(hx, q.box[0], q.box[1]), hz - clamp(hz, q.box[2], q.box[3])) + 0.25 * hypot(hx - q.look[0], hz - q.look[2]), now = zoneOf(s.zone), best = store.zones.reduce((m, q) => (far(q) < far(m) - (m === now ? 0.4 : 0) ? q : m), now);
+      const hx = walk.x + sin(walk.yaw) * 1.6, hz = walk.z - cos(walk.yaw) * 1.6, far = (q: Zone) => hypot(hx - clamp(hx, q.box[0], q.box[1]), hz - clamp(hz, q.box[2], q.box[3])) + 0.25 * hypot(hx - q.look[0], hz - q.look[2]), now = zoneOf(s.zone), best = store.zones.reduce((m, q) => (far(q) < far(m) - (m === now ? 0.9 : 0) ? q : m), now);
       if (best !== now) set({ zone: best.id });
     } else walk.vx = walk.vz = 0;
   }

@@ -24,7 +24,7 @@ MATS = {
  'screen': ('0b0c0f', .12, 0, ''), 'linen': ('f1eee8', .95, 0, 'weave'), 'linen2': ('c9b8a6', .95, 0, 'weave'), 'pilA': ('c27a4a', .95, 0, 'boucle'), 'pilB': ('efe7da', .95, 0, 'boucle'),
  'throw': ('7c2f3b', .95, 0, 'boucle'), 'ceramic': ('ece7df', .35, 0, ''), 'clay': ('b5694a', .8, 0, ''), 'soil': ('3a2c22', 1, 0, ''), 'bark': ('6e5a46', .9, 0, ''),
  'leaf': ('4f7a45', .6, 0, ''), 'treeleaf': ('5f8f4c', .8, 0, ''), 'paper': ('f4f0e8', .9, 0, ''), 'bookA': ('7c2f3b', .8, 0, ''), 'bookB': ('2f4a5f', .8, 0, ''), 'bookC': ('d2a45a', .8, 0, ''), 'bookD': ('e6dfd2', .8, 0, ''),
- 'floor': ('cdb595', .42, 0, 'floor'), 'white': ('f3f1ed', .9, 0, ''), 'ceil': ('5b5c5f', .95, 0, ''), 'skirt': ('faf9f6', .6, 0, ''), 'cap': ('ffffff', .9, 0, ''),
+ 'stand': ('d9c3a0', .5, 0, 'wood'), 'floor': ('cdb595', .42, 0, 'floor'), 'white': ('f3f1ed', .9, 0, ''), 'ceil': ('5b5c5f', .95, 0, ''), 'skirt': ('faf9f6', .6, 0, ''), 'cap': ('ffffff', .9, 0, ''),
  'wallL': ('b4bab0', .92, 0, ''), 'wallB': ('8c6570', .92, 0, ''), 'wallD': ('c9a48c', .92, 0, ''), 'wallO': ('6f8496', .92, 0, ''), 'brand': ('7c1f33', .6, 0, ''),
  'slat': ('8a5f40', .5, 0, 'wood'), 'frame': ('26262a', .45, 0, ''), 'sign': ('fffdf8', .6, 0, ''), 'pave': ('d3d0ca', .95, 0, ''), 'kerb': ('bdb9b1', .95, 0, ''), 'hedge': ('55803f', .95, 0, ''),
  'glow': ('ffffff', 1, 0, ''), 'bulb': ('fff0d8', 1, 0, ''), 'glass': ('ffffff', .05, 0, ''),
@@ -547,7 +547,7 @@ box('ceramic', (.6, .56, .85), (8.42, 6.66, 0), .02, 3); tube('steel', [(8.42 + 
 for i, c in enumerate(('linen', 'linen2', 'linen')): cushion(c, (.34, .26, .07), (8.42, 6.66, .89 + i * .07), .03, .006, 8, piping=False, seed=i)
 # accessory tables, second till, warehouse racks with cartons
 for y in (-4.6, -2.6):
-    box('rackw', (.9, 1.7, .05), (13.6, y, .71), .006); box('floor', (.8, 1.5, .71), (13.6, y, 0), .006, grain=1)
+    box('rackw', (.9, 1.7, .05), (13.6, y, .71), .006); box('stand', (.8, 1.5, .71), (13.6, y, 0), .006, grain=1)
 box('teal', (2.2, .62, 1.0), (9.7, -5.9, 0), .01); box('marble', (2.3, .72, .04), (9.7, -5.9, 1.0), .008, 3); box('black', (.42, .02, .28), (9.3, -5.95, 1.14), .006); box('black', (.14, .12, .1), (9.3, -5.96, 1.04), .006); text('Kassa', 'sign', .3, (9.7, -5.585, .42), rot=(pi / 2, 0, pi))
 group('decor', 1024, product=False, solid=False); rr = random.Random(21)
 for x in (11.75, 14.6, 17.4):
@@ -675,11 +675,22 @@ def denoise(px, w, h):
     t.render.image_settings.file_format = 'OPEN_EXR'; t.render.image_settings.color_depth = '32'; t.render.filepath = os.path.join(OUT, '_dn.exr'); t.view_settings.view_transform = 'Raw'
     bpy.ops.render.render(write_still=True, scene='dn'); r = bpy.data.images.load(t.render.filepath); r.colorspace_settings.name = 'Non-Color'; q = np.empty(w * h * 4, 'f4'); r.pixels.foreach_get(q)
     bpy.data.images.remove(r); bpy.data.images.remove(a.image); bpy.data.scenes.remove(t); os.remove(os.path.join(OUT, '_dn.exr')); return q.reshape(h, w, 4)
+def clean(px):
+    """Edges of boards are only a few texels wide, too narrow for the denoiser: smooth each such island on its own, then grow every island outwards so no dark background leaks in."""
+    from scipy import ndimage as nd
+    on = px[..., 3] > .5; lab, n = nd.label(on, np.ones((3, 3))); rgb = px[..., :3]; deep = nd.distance_transform_edt(on)
+    for k, sl in enumerate(nd.find_objects(lab), 1):
+        m = lab[sl] == k
+        if deep[sl][m].max() > 14: continue
+        w = m.astype('f4'); sig = (4, 4); norm = np.maximum(nd.gaussian_filter(w, sig), 1e-6)
+        for c in range(3): part = rgb[..., c][sl]; part[m] = (nd.gaussian_filter(part * w, sig) / norm)[m]
+    i = nd.distance_transform_edt(~on, return_distances=False, return_indices=True); return np.dstack([rgb[i[0], i[1]], np.ones(on.shape, 'f4')]).astype('f4')
 def save(name, px, rng, q=86):
     from PIL import Image
     v = np.clip(px[::-1, :, :3] / rng, 0, 1); v = np.where(v <= .0031308, v * 12.92, 1.055 * v ** (1 / 2.4) - .055)
     v = v * 255 + np.random.default_rng(1).uniform(0, 1, v.shape); Image.fromarray(np.clip(v, 0, 255).astype('uint8')).save(f'{OUT}/{name}.webp', quality=q, method=6)
-bk = S.render.bake; bk.use_pass_direct = bk.use_pass_indirect = True; bk.use_pass_color = False; bk.margin = 12; bk.margin_type = 'EXTEND'; S.cycles.use_denoising = False
+bk = S.render.bake; bk.use_pass_direct = bk.use_pass_indirect = True; bk.use_pass_color = False; bk.margin = 0; S.cycles.use_denoising = False
+if arg('--bake'): GROUPS = [o for o in GROUPS if o.name in arg('--bake').split(',')]   # trial bake of a few groups
 for o in GROUPS:
     S.cycles.samples = SAMPLES if o['lm'] < 1500 else SAMPLES * 2 // 3
     res = o['lm']
@@ -689,12 +700,12 @@ for o in GROUPS:
     if o.name in ('floor', 'ground'): bpy.ops.uv.reset()
     else: bpy.ops.uv.smart_project(angle_limit=radians(66), island_margin=3 / res, area_weight=0, correct_aspect=True, scale_to_bounds=False)
     bpy.ops.object.mode_set(mode='OBJECT')
-    im = bpy.data.images.new('bake', res, res, float_buffer=True, alpha=False); im.colorspace_settings.name = 'Non-Color'
+    im = bpy.data.images.new('bake', res, res, float_buffer=True, alpha=True); im.colorspace_settings.name = 'Non-Color'
     for m in o.data.materials:
         nd = m.node_tree.nodes.get('BK') or m.node_tree.nodes.new('ShaderNodeTexImage'); nd.name = 'BK'; nd.image = im; m.node_tree.nodes.active = nd
     bpy.ops.object.bake(type='DIFFUSE', use_clear=True)
     px = np.empty(res * res * 4, 'f4'); im.pixels.foreach_get(px); px = px.reshape(res, res, 4)
-    px = denoise(px, res, res); save('lm_' + o.name, px, RANGE)
+    px = denoise(clean(px), res, res); save('lm_' + o.name, px, RANGE)
     print('baked', o.name, res, 'mean', px[..., :3].mean().round(3), 'p99', np.percentile(px[..., :3], 99).round(2), flush=True); bpy.data.images.remove(im)
 
 # ---------- reflection panorama ----------
