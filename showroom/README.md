@@ -19,7 +19,7 @@ npm run build    # dist/ papkasi istalgan hostingga yuklanadi
 
 ## Sahnani qayta yig‘ish
 
-Python 3.11, `bpy==4.5.18`, `numpy<2`, `pillow`, `@gltf-transform/cli@4` va Onest shrifti kerak.
+Python 3.11, `bpy==4.5.18`, `numpy<2`, `pillow`, `scipy`, `opencv-python-headless`, `@gltf-transform/cli@4` va Onest shrifti kerak.
 
 ```sh
 python blender/textures.py web/public/assets
