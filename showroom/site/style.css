@@ -1,4 +1,4 @@
-:root{color-scheme:light;--ink:#231f1e;--soft:#6a6461;--red:#7c1f33;--panel:#fff;--edge:#e4e0dc;--top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:light;--ink:#231f1e;--soft:#6a6461;--red:#00737d;--panel:#fff;--edge:#e4e0dc;--top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{overflow:hidden;color:var(--ink);font:16px/1.45 Onest,system-ui,sans-serif;background:linear-gradient(#e9ebee,#dcd9d4 60%,#d6d3cd);-webkit-tap-highlight-color:transparent}
@@ -20,7 +20,7 @@ body:is([data-mode=load],[data-mode=overview]) nav{opacity:0;pointer-events:none
 .cart b{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;margin-left:4px;border-radius:11px;background:var(--red);color:#fff;font-size:13px}
 .cart.bump{animation:bump .4s}@keyframes bump{40%{transform:scale(1.1)}}
 .main{background:var(--red);color:#fff;font-weight:600;min-height:48px;padding:0 24px;border-radius:12px}
-.main:hover{background:#651728}.main:disabled{opacity:.45;cursor:default}
+.main:hover{background:#005c64}.main:disabled{opacity:.45;cursor:default}
 #intro{position:fixed;left:max(16px,4vw);bottom:calc(5vh + var(--bot));max-width:430px;transition:opacity .4s,transform .4s}
 #intro h1{font-size:clamp(32px,4vw,48px);line-height:1.05;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
 #intro p{margin:14px 0 20px;font-size:17px}#intro small{display:block;margin-top:14px;font-size:13px;color:#57514e}
@@ -68,7 +68,7 @@ dialog::backdrop{background:#231f1e66}
 .two{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.two button{flex:1 1 160px;padding:0 12px;min-height:48px}
 .fly{position:fixed;width:120px;height:120px;border-radius:18px;object-fit:cover;pointer-events:none;z-index:9}
 #marker{pointer-events:none}
-@media(max-width:1080px){header{grid-template-columns:1fr auto}nav{grid-row:2;grid-column:1/-1;justify-self:center;max-width:100%}}
+@media(max-width:1900px){header{grid-template-columns:1fr auto}nav{grid-row:2;grid-column:1/-1;justify-self:center;max-width:100%}}
 @media(max-width:720px){
  header{inset-inline:12px;gap:8px}
  #card{inset:auto 0 0;translate:none;width:auto;max-height:52%;border-radius:20px 20px 0 0;padding:16px 16px calc(12px + var(--bot))}@keyframes in{from{opacity:0;transform:translateY(24px)}}

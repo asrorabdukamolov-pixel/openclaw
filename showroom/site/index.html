@@ -1,27 +1,27 @@
 <!DOCTYPE html>
 <html lang="uz"><head><meta charset="utf-8">
-<title>Maskan 3D showroom</title>
-<meta name="claude:search" content="Kirib yuriladigan 3D mebel saloni: a walk-through 3D furniture showroom in Uzbek. Visitors enter a cutaway store, glide between living room, dining, bedroom and office, tap furniture to orbit it, change fabric and wood colours, see dimensions, add to a cart and get a receipt. Warm realistic baked lighting with white and burgundy panels. Also known as a virtual store, product configurator or virtual tour.">
+<title>Express Market 3D do‘koni</title>
+<meta name="claude:search" content="Kirib yuriladigan 3D mebel do‘koni: a walk-through 3D furniture showroom in Uzbek. Visitors enter a cutaway store laid out like a large home furnishing hall, follow the aisle past ready room displays, nightstand racks, wardrobes and wall panels, tap furniture to orbit it, change fabric and wood colours, see dimensions, add to a cart and get a receipt. Warm realistic baked lighting with white and teal panels. Also known as a virtual store, product configurator or virtual tour.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 </head><body data-mode="load">
-<canvas id="view" aria-label="3D mebel saloni"></canvas>
+<canvas id="view" aria-label="3D mebel do‘koni"></canvas>
 <div id="spots"></div><div id="dims" hidden><i></i><i></i><i></i></div>
 
 <header>
-  <button id="home" class="logo" aria-label="Salonni tepadan ko‘rish">Maskan</button>
+  <button id="home" class="logo" aria-label="Do‘konni tepadan ko‘rish">Express Market</button>
   <nav id="zones" aria-label="Bo‘limlar"></nav>
   <div class="right"><button id="openCat" class="pill">Katalog</button><button id="openCart" class="pill cart">Savat <b id="count">0</b></button></div>
 </header>
 
 <section id="intro">
-  <h1>Ichiga kirib ko‘riladigan mebel saloni</h1>
-  <p>Xonalar bo‘ylab yuring, mebelni aylantirib ko‘ring, rangini almashtiring.</p>
-  <div id="load" role="status"><span id="loadText">Salon ochilmoqda</span><div><i id="bar"></i></div></div>
+  <h1>Ichiga kirib ko‘riladigan mebel do‘koni</h1>
+  <p>Tayyor ko‘rinishlar orasida yuring, mebelni aylantiring, rangini almashtiring.</p>
+  <div id="load" role="status"><span id="loadText">Do‘kon ochilmoqda</span><div><i id="bar"></i></div></div>
   <button id="enter" class="main" hidden>Ichkariga kirish</button>
-  <small>Namuna: nom, narx va o‘lchamlar misol uchun berilgan.</small>
+  <small>Namuna: mahsulotlar, narx va o‘lchamlar misol uchun berilgan.</small>
 </section>
 
 <p id="hint" hidden></p>
@@ -38,6 +38,6 @@
 <dialog id="cart"><div class="head"><h2>Savat</h2><button class="x" data-close aria-label="Yopish">×</button></div>
   <div id="items"></div><div class="total"><span>Jami</span><strong id="sum"></strong></div><button id="order" class="main">Buyurtma berish</button></dialog>
 <dialog id="cat"><div class="head"><h2>Katalog</h2><button class="x" data-close aria-label="Yopish">×</button></div><div id="chips"></div><div id="grid"></div></dialog>
-<dialog id="receipt"><div id="paper"></div><div class="two"><button id="copy" class="main">Buyurtmani nusxalash</button><button id="again" class="pill">Salonga qaytish</button></div></dialog>
+<dialog id="receipt"><div id="paper"></div><div class="two"><button id="copy" class="main">Buyurtmani nusxalash</button><button id="again" class="pill">Do‘konga qaytish</button></div></dialog>
 <script type="module" src="app.js"></script>
 </body></html>

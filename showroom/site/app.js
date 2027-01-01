@@ -1,13 +1,13 @@
 import * as THREE from 'three';
 import { GLTFLoader } from './lib/GLTFLoader.js';
-import { PRODUCTS, ZONES, PALETTES, SHOP } from './catalog.js';
+import { PRODUCTS, ZONES, PALETTES, SHOP, ROUTE } from './catalog.js';
 
 const $ = id => document.getElementById(id), { PI, sin, cos, min, max, abs, hypot, atan2 } = Math;
 const clamp = (v, a, b) => min(b, max(a, v)), ease = t => t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2, smooth = (a, b, t) => { t = clamp((t - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 const wrap = a => a - 2 * PI * Math.round(a / (2 * PI)), money = n => String(n).replace(/\B(?=(\d{3})+$)/g, ' ') + ' so‘m';
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = s => s.replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
-const EYE = 1.5, ROOM = { x: 7.72, z: 5.72 };
+const EYE = 1.5, ROOM = { x: 10.72, z: 6.72 };
 
 // ---------- shader: baked light carries diffuse, the panorama only reflections ----------
 THREE.ShaderChunk.lights_fragment_maps = THREE.ShaderChunk.lights_fragment_maps
@@ -32,15 +32,15 @@ try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true,
 catch (e) { $('loadText').textContent = 'Qurilmangiz 3D (WebGL) ni qo‘llamaydi. Boshqa brauzerda ochib ko‘ring.'; throw e; }
 renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.06; renderer.setClearColor(0, 0);
 let dpr = min(devicePixelRatio || 1, 2);
-const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(50, 1, .05, 90);
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(50, 1, .08, 120);
 let W = 1, H = 1, dirty = 3;
 const wake = (n = 3) => { dirty = max(dirty, n); };
 function resize() { W = innerWidth; H = innerHeight; renderer.setPixelRatio(dpr); renderer.setSize(W, H, false); wake(); }
 addEventListener('resize', resize); resize();
 
 // ---------- loading ----------
-const A = './assets/', groups = {}, tint = {}, TEX = { wood: [.83, 1.66], floor: [1 / 2.4, 1 / 1.6], weave: [11, 11], boucle: [5, 5], rug: [3.2, 3.2], marble: [.8, .8] };
-const AVG = { wood: .6, floor: .59, weave: .47, boucle: .53, rug: .5, marble: .66 };   // mean linear value of each albedo texture
+const A = './assets/', groups = {}, tint = {}, TEX = { wood: [.83, 1.66], floor: [1 / 2.4, 1 / 1.6], weave: [11, 11], boucle: [5, 5], rug: [3.2, 3.2], marble: [.8, .8], tile: [.42, .42] };
+const AVG = { wood: .6, floor: .59, weave: .47, boucle: .53, rug: .5, marble: .66, tile: .6 };   // mean linear value of each albedo texture
 let meta, got = 0, total = 1;
 const tick = n => { got += n; $('bar').style.transform = `scaleX(${min(1, got / total)})`; };
 async function bytes(u) {
@@ -56,7 +56,7 @@ async function load() {
   meta = await (await fetch(A + 'scene.json')).json(); total = meta.bytes;
   const aniso = min(8, renderer.capabilities.getMaxAnisotropy()), tx = {};
   const detail = k => t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...TEX[k.replace('_n', '')]); t.anisotropy = aniso; if (k.startsWith('floor')) t.rotation = PI / 2; };
-  const jobs = ['wood', 'wood_n', 'floor', 'weave', 'weave_n', 'boucle', 'boucle_n', 'rug', 'rug_n', 'marble'].map(async k => { tx[k] = await texture(k + '.webp', !k.endsWith('_n'), detail(k)); });
+  const jobs = ['wood', 'wood_n', 'floor', 'weave', 'weave_n', 'boucle', 'boucle_n', 'rug', 'rug_n', 'marble', 'tile', 'tile_n'].map(async k => { tx[k] = await texture(k + '.webp', !k.endsWith('_n'), detail(k)); });
   const lm = {};
   jobs.push(...meta.lm.map(async k => { lm[k] = await texture(`lm_${k}.webp`, true, t => { t.channel = 1; t.anisotropy = 2; }); }));
   let gltf; jobs.push((async () => { gltf = await new GLTFLoader().parseAsync(await (await bytes('scene.glb')).arrayBuffer(), ''); })());
@@ -74,7 +74,7 @@ async function load() {
     else if (name === 'glass') m = new THREE.MeshStandardMaterial({ color: '#dfe9ee', roughness: .04, transparent: true, opacity: .1, depthWrite: false });
     else {
       m = new THREE.MeshStandardMaterial({ color: '#' + d.c, roughness: d.r, metalness: d.m });
-      if (d.t) { m.map = tx[d.t]; if (tx[d.t + '_n']) { m.normalMap = tx[d.t + '_n']; const s = { weave: .55, boucle: .9, wood: .35, rug: .8 }[d.t]; m.normalScale.set(s, s); } m.userData.k = 1 / AVG[d.t]; m.color.multiplyScalar(m.userData.k); }
+      if (d.t) { m.map = tx[d.t]; if (tx[d.t + '_n']) { m.normalMap = tx[d.t + '_n']; const s = { weave: .55, boucle: .9, wood: .35, rug: .8, tile: .5 }[d.t]; m.normalScale.set(s, s); } m.userData.k = 1 / AVG[d.t]; m.color.multiplyScalar(m.userData.k); }
       if (lm[g]) { m.lightMap = lm[g]; m.lightMapIntensity = meta.range * PI; }
       if (/leaf|paper|lamp|pend/.test(name)) m.side = THREE.DoubleSide;
       if (name === 'pave') {
@@ -104,7 +104,8 @@ function paint(p, i, k, instant) {
 }
 
 // ---------- camera: each mode yields a pose, moves blend between poses ----------
-let mode = 'load', zone = ZONES[0], item = null, move = null, door = 0, doorTo = 0;
+let mode = 'load', zone = ZONES.find(z => z.id === 'tumba'), item = null, move = null, door = 0, doorTo = 0;
+const START = zone;
 const over = { az: .42, el: .68, taz: .42, tel: .68, k: 1, tk: 1 };
 const walk = { x: 0, z: 4, yaw: 0, pitch: -.06, tx: 0, tz: 4, tyaw: 0, tpitch: -.06 };
 const orb = { az: 0, el: .3, r: 3, taz: 0, tel: .3, tr: 3, base: 0, r0: 3 };
@@ -113,16 +114,16 @@ const fovFor = h => { const a = W / H; return clamp(2 * Math.atan(Math.tan(h / 2
 const aim = (p, t) => { const d = t.clone().sub(p); return { p, yaw: atan2(d.x, -d.z), pitch: atan2(d.y, hypot(d.x, d.z)) }; };
 function pose() {
   if (mode === 'overview' || mode === 'load') {
-    const wide = W > 720, r = (wide ? max(23, 32 / (W / H)) : 27 / max(.62, W / H) * .78) * over.k;
+    const wide = W > 720, r = (wide ? max(29, 42 / (W / H)) : 36 / max(.62, W / H) * .78) * over.k;
     const t = new THREE.Vector3(0, .4, wide ? .6 : 1.5), p = new THREE.Vector3(sin(over.az) * cos(over.el), sin(over.el), cos(over.az) * cos(over.el)).multiplyScalar(r).add(t);
     return { ...aim(p, t), fov: wide ? 34 : 44 };
   }
   if (mode === 'focus') {
     const t = item.c.clone(), d = new THREE.Vector3(sin(orb.az) * cos(orb.el), sin(orb.el), cos(orb.az) * cos(orb.el)); let r = orb.r;
     // stay inside the room
-    const right = t.x > 0, back = t.z < 0, x0 = right ? 0.3 : -ROOM.x, x1 = right ? ROOM.x : -.3, z0 = back ? -ROOM.z : .25, z1 = back ? -.25 : ROOM.z;
-    if (d.x) r = min(r, ((d.x > 0 ? x1 + (right ? 0 : 1.9) : x0 - (right ? 1.9 : 0)) - t.x) / d.x); if (d.z) r = min(r, ((d.z > 0 ? z1 : z0) - t.z) / d.z);
-    if (d.y > 0) r = min(r, (3.0 - t.y) / d.y); else if (d.y < 0) r = min(r, (.15 - t.y) / d.y);
+    const [x0, x1, z0, z1] = zone.box;
+    if (d.x) r = min(r, ((d.x > 0 ? x1 : x0) - t.x) / d.x); if (d.z) r = min(r, ((d.z > 0 ? z1 : z0) - t.z) / d.z);
+    if (d.y > 0) r = min(r, (3.5 - t.y) / d.y); else if (d.y < 0) r = min(r, (.15 - t.y) / d.y);
     return { ...aim(t.clone().addScaledVector(d, max(.4, r)), t), fov: 42 };
   }
   return { p: new THREE.Vector3(walk.x, EYE, walk.z), yaw: walk.yaw, pitch: walk.pitch, fov: fovFor(1.25) };
@@ -135,24 +136,33 @@ function go(pts, sec, done) {
 const placeWalk = (x, z, yaw, pitch) => Object.assign(walk, { x, z, yaw, pitch, tx: x, tz: z, tyaw: yaw, tpitch: pitch });
 function setMode(m) { mode = m; document.body.dataset.mode = m; spots(); wake(); }
 
+// shortest way along the aisles, then pulled straight wherever nothing stands in between
+const clear = (a, b) => { const n = Math.ceil(hypot(b.x - a.x, b.z - a.z) / .2); for (let i = 1; i < n; i++) if (blocked(a.x + (b.x - a.x) * i / n, a.z + (b.z - a.z) * i / n)) return false; return true; };
+function route(a, b) {
+  if (clear(a, b)) return []; const N = ROUTE.nodes.map(([x, z]) => new THREE.Vector3(x, EYE, z)), near = p => N.reduce((m, n, i) => { const d = p.distanceTo(n) + (clear(p, n) ? 0 : 6); return d < m[0] ? [d, i] : m; }, [1e9, 0])[1];
+  const s = near(a), t = near(b), D = N.map(() => 1e9), P = []; D[s] = 0; const Q = new Set(N.keys());
+  while (Q.size) { const u = [...Q].reduce((m, i) => D[i] < D[m] ? i : m); Q.delete(u); for (const [i, j] of ROUTE.links) { const v = i === u ? j : j === u ? i : -1; if (v >= 0 && D[u] + N[u].distanceTo(N[v]) < D[v]) { D[v] = D[u] + N[u].distanceTo(N[v]); P[v] = u; } } }
+  const way = [b]; for (let i = t; i !== undefined; i = P[i]) way.unshift(N[i]); way.unshift(a);
+  const res = [a]; let i = 0; while (i < way.length - 1) { let j = way.length - 1; while (j > i + 1 && !clear(way[i], way[j])) j--; i = j; res.push(way[i]); } return res.slice(1, -1);
+}
 function toZone(z, hint) {
   closeCard(); const wasOut = mode === 'overview'; zone = z;
   const e = new THREE.Vector3(z.eye[0], EYE, z.eye[1]), a = aim(e, new THREE.Vector3(...z.look)), pts = [];
-  if (wasOut) pts.push(new THREE.Vector3(1.2, 2.2, 12.5), new THREE.Vector3(0, EYE, 7.8), new THREE.Vector3(0, EYE, 5.4));
+  if (wasOut) pts.push(new THREE.Vector3(1.2, 2.2, 14), new THREE.Vector3(0, EYE, 8.8), new THREE.Vector3(0, EYE, 6.2), ...route(new THREE.Vector3(0, EYE, 6.2), e));
   else if (hypot(cur.p.x - e.x, cur.p.z - e.z) > 2.5) {
-    const hub = v => new THREE.Vector3(clamp(v.x, -.9, .9), EYE, v.z); if (abs(cur.p.x) > 1.2) pts.push(hub(cur.p)); if (abs(cur.p.z - e.z) > 3) pts.push(new THREE.Vector3(clamp(e.x, -.8, .8), EYE, (cur.p.z + e.z * 2) / 3));
+    pts.push(...route(cur.p, e));
   }
   placeWalk(e.x, e.z, a.yaw, a.pitch); doorTo = 1; setMode('walk');
   const len = [cur.p, ...pts, e].reduce((s, p, i, l) => i ? s + p.distanceTo(l[i - 1]) : 0, 0);
-  go(pts, wasOut ? 4.2 : clamp(1.1 + len * .17, 1.3, 3.2), () => { if (!wasOut) return; say(matchMedia('(pointer:coarse)').matches ? 'Suring: atrofga qarash. Polga bosing: yurish. Nuqtaga bosing: mebelni ko‘rish' : 'Suring: atrofga qarash. Polga bosing yoki W A S D: yurish. Nuqtaga bosing: mebelni ko‘rish'); });
+  go(pts, wasOut ? 4.2 : clamp(1.1 + len * .17, 1.3, 4), () => { if (!wasOut) return; say(matchMedia('(pointer:coarse)').matches ? 'Suring: atrofga qarash. Polga bosing: yurish. Nuqtaga bosing: mebelni ko‘rish' : 'Suring: atrofga qarash. Polga bosing yoki W A S D: yurish. Nuqtaga bosing: mebelni ko‘rish'); });
   nav(); if (hint) say(hint);
 }
-function toOverview() { closeCard(); const inside = mode !== 'overview'; if (!inside) return; const pts = [new THREE.Vector3(0, EYE, 3), new THREE.Vector3(0, EYE, 6.8), new THREE.Vector3(1.4, 3, 12)]; setMode('overview'); go(pts, 3, () => { doorTo = 0; }); nav(); say(); }
+function toOverview() { closeCard(); const inside = mode !== 'overview'; if (!inside) return; const out = new THREE.Vector3(0, EYE, 6.2), pts = [...route(cur.p, out), out, new THREE.Vector3(0, EYE, 8.8), new THREE.Vector3(1.4, 3, 14)]; setMode('overview'); go(pts, 3.6, () => { doorTo = 0; }); nav(); say(); }
 function toItem(p) {
   item = p; zone = ZONES.find(z => z.id === p.zone); doorTo = 1;
   const s = p.size.map(v => v / 100), big = hypot(s[0], s[1] * .7, s[2]), mob = W <= 720, half = (mob ? min(1, W / (H * .5)) : clamp((W - 380) / H, .5, 1)) * Math.tan(21 * PI / 180);
-  orb.r0 = clamp(big * .62 / half + .25, 1.3, 7); if (mob) orb.r0 *= 1.55; orb.base = p.face; orb.az = orb.taz = p.face + p.az * PI / 180; orb.el = orb.tel = p.id === 'pend' ? -.08 : p.id === 'rug' ? .75 : clamp(.34 - s[2] * .08, .12, .34) + (s[2] < .8 ? .1 : 0); orb.r = orb.tr = orb.r0;
-  setMode('focus'); go([], clamp(.9 + cur.p.distanceTo(p.c) * .1, 1, 2)); card(); nav(); say();
+  orb.r0 = clamp(big * .6 / half + .2, .95, 7); if (mob) orb.r0 *= 1.55; orb.base = p.face; orb.az = orb.taz = p.face + p.az * PI / 180; orb.el = orb.tel = p.id === 'pend' ? -.08 : p.id === 'rug' ? .75 : clamp(.34 - s[2] * .08, .12, .34) + (s[2] < .8 ? .1 : 0); orb.r = orb.tr = orb.r0;
+  setMode('focus'); const end = pose().p; go(cur.p.y > 3 ? [] : route(cur.p, end), clamp(.9 + cur.p.distanceTo(end) * .16, 1, 3.4)); card(); nav(); say();
 }
 function leaveItem() {
   if (mode !== 'focus') return; closeCard(); const z = zone, a = aim(new THREE.Vector3(z.eye[0], EYE, z.eye[1]), new THREE.Vector3(...z.look));
@@ -161,7 +171,7 @@ function leaveItem() {
 
 // ---------- frame ----------
 const keys = {}, damp = (a, b, k, dt) => abs(b - a) < 1e-4 ? b : a + (b - a) * (1 - Math.exp(-k * dt));
-function blocked(x, z) { const m = .28; if (abs(x) > ROOM.x - .1 || abs(z) > ROOM.z - .1) return true; if (abs(x) > 2.05 && abs(z) < .32) return true; return meta.solids.some(([a, b, c, d]) => x > a - m && x < c + m && -z > b - m && -z < d + m); }
+function blocked(x, z) { const m = .28; if (abs(x) > ROOM.x - .1 || abs(z) > ROOM.z - .1) return true; return meta.solids.some(([a, b, c, d]) => x > a - m && x < c + m && -z > b - m && -z < d + m); }
 function update(dt) {
   let busy = false;
   const d = (o, k, t, sp) => { const v = damp(o[k], o[t], sp, dt); if (v !== o[k]) busy = true; o[k] = v; };
@@ -174,7 +184,7 @@ function update(dt) {
     if (L > .004) {
       busy = true; const st = min(L * (1 - Math.exp(-4.2 * dt)), 3.2 * dt), nx = walk.x + dx / L * st, nz = walk.z + dz / L * st;
       if (!blocked(nx, nz)) { walk.x = nx; walk.z = nz; } else if (!blocked(nx, walk.z) && abs(dx) > .01) { walk.x = nx; walk.tz = walk.z; } else if (!blocked(walk.x, nz) && abs(dz) > .01) { walk.z = nz; walk.tx = walk.x; } else { walk.tx = walk.x; walk.tz = walk.z; }
-      const z = walk.z < -3.2 && abs(walk.x) < 2 ? ZONES[4] : abs(walk.x) > 1.2 ? ZONES[(walk.z > 0 ? 0 : 2) + (walk.x > 0 ? 1 : 0)] : zone; if (z !== zone) { zone = z; nav(); spots(); }
+      const hx = walk.x + sin(walk.yaw) * 1.6, hz = walk.z - cos(walk.yaw) * 1.6, far = q => hypot(hx - clamp(hx, q.box[0], q.box[1]), hz - clamp(hz, q.box[2], q.box[3])) + .25 * hypot(hx - q.look[0], hz - q.look[2]), z = ZONES.reduce((m, q) => far(q) < far(m) - (m === zone ? .4 : 0) ? q : m, zone); if (z !== zone) { zone = z; nav(); spots(); }
     }
   }
   const to = pose();
@@ -209,7 +219,7 @@ function frame(now) {
 // ---------- labels ----------
 let marks = [];
 function spots() {
-  const list = mode === 'overview' ? ZONES.map(z => ({ cls: 'zone', name: z.name, at: z.id === 'desk' ? V.clone().set(0, 2.1, -4.6) : V.clone().set(z.look[0], 2.2, z.look[2]), run: () => toZone(z) }))
+  const list = mode === 'overview' ? ZONES.map(z => ({ cls: 'zone', name: z.name, at: V.clone().set(clamp(z.look[0], -9, 9.6), z.id === 'komod' ? .4 : 2.2, z.id === 'komod' ? -.6 : z.look[2]), run: () => toZone(z) }))
     : mode === 'walk' && !move ? PRODUCTS.filter(p => p.zone === zone.id).map(p => ({ cls: '', name: p.name, at: V.clone().set(p.c.x, p.id === 'rug' ? .05 : p.id === 'pend' ? p.low + .25 : p.low + (p.top - p.low) * .62, p.id === 'rug' ? p.c.z + .95 : p.c.z), run: () => toItem(p) })) : [];
   $('spots').replaceChildren(...list.map(m => { const b = document.createElement('button'), i = document.createElement('i'), s = document.createElement('span'); b.className = m.cls; s.textContent = m.name; b.append(i, s); b.setAttribute('aria-label', m.name); b.onclick = m.run; m.el = b; return b; })); marks = list; wake();
 }
@@ -253,7 +263,7 @@ canvas.addEventListener('pointermove', e => {
 const up = e => {
   if (!ptr.delete(e.pointerId)) return; if (!ptr.size) canvas.classList.remove('drag'); pinch = 0;
   if (!tap || e.type === 'pointercancel' || e.timeStamp - tap.t > 500 || move) return; tap = null;
-  if (mode === 'overview') return toZone(ZONES[0]); if (mode !== 'walk' && mode !== 'focus') return;
+  if (mode === 'overview') return toZone(START); if (mode !== 'walk' && mode !== 'focus') return;
   const r = rayAt(e), near = (mode === 'focus' ? PRODUCTS.filter(p => p.zone === item.zone) : PRODUCTS).map(p => ({ p, h: r.intersectObject(groups[p.id], true)[0]?.distance ?? 1e9 })).sort((a, b) => a.h - b.h)[0];
   if (near.h < 9 && near.p.id !== 'rug') { if (near.p !== item || mode !== 'focus') toItem(near.p); return; }
   if (mode === 'focus') return; const f = floorHit(e); if (f && !blocked(f.x, f.z) && f.z < ROOM.z) { walk.tx = f.x; walk.tz = f.z; say(); wake(); } else if (near.h < 9) toItem(near.p);
@@ -283,7 +293,7 @@ function closeCard() { $('card').hidden = true; if (dimOn) showDims(false); offs
 $('cOpts').onclick = e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i, k = +b.dataset.k; paint(item, i, k); const g = b.closest('.opt'); g.querySelector('b').textContent = PALETTES[item.opts[i].pal][k][0]; for (const x of g.querySelectorAll('button')) x.setAttribute('aria-checked', x === b); delete shots[item.id]; $('add').textContent = 'Savatga'; };
 $('closeCard').onclick = leaveItem; $('cDims').onclick = () => showDims(!dimOn);
 const step = n => { const l = PRODUCTS.filter(p => p.zone === item.zone); toItem(l[(l.indexOf(item) + n + l.length) % l.length]); }; $('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
-$('home').onclick = () => { if (mode !== 'load') toOverview(); }; $('enter').onclick = () => toZone(ZONES[0]);
+$('home').onclick = () => { if (mode !== 'load') toOverview(); }; $('enter').onclick = () => toZone(START);
 
 // product pictures come from the same scene, in the chosen colours
 const shots = {}, shotCam = new THREE.PerspectiveCamera(30, 1, .05, 40), pad = document.createElement('canvas'); pad.width = pad.height = 256;
@@ -297,7 +307,7 @@ function shot(p) {
 }
 
 // cart
-const KEY = 'maskan-cart-1'; let cart = []; try { const s = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(s)) cart = s.filter(c => c.n > 0 && PRODUCTS.find(p => p.id === c.id && Array.isArray(c.sel) && p.opts.every((o, i) => PALETTES[o.pal][c.sel[i]]))); } catch {}
+const KEY = 'express-market-3d-cart-1'; let cart = []; try { const s = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(s)) cart = s.filter(c => c.n > 0 && PRODUCTS.find(p => p.id === c.id && Array.isArray(c.sel) && p.opts.every((o, i) => PALETTES[o.pal][c.sel[i]]))); } catch {}
 const prod = c => PRODUCTS.find(p => p.id === c.id), colours = c => prod(c).opts.map((o, i) => PALETTES[o.pal][c.sel[i]][0]).join(', '), sum = () => cart.reduce((s, c) => s + prod(c).price * c.n, 0);
 function picture(c) { const p = prod(c); if (c.pic) return c.pic; const was = [...p.sel], old = shots[p.id]; delete shots[p.id]; c.sel.forEach((k, i) => paint(p, i, k, true)); c.pic = shot(p); was.forEach((k, i) => paint(p, i, k, true)); if (old) shots[p.id] = old; else delete shots[p.id]; return c.pic; }
 function saveCart() { try { localStorage.setItem(KEY, JSON.stringify(cart.map(({ id, sel, n }) => ({ id, sel, n })))); } catch {} $('count').textContent = cart.reduce((s, c) => s + c.n, 0); }
@@ -315,15 +325,15 @@ $('add').onclick = () => {
 $('openCart').onclick = () => { if (mode === 'load') return; drawCart(); $('cart').showModal(); };
 
 // catalogue
-let chip = ''; const chips = () => { $('chips').innerHTML = [['', 'Hammasi'], ...ZONES.slice(0, 4).map(z => [z.id, z.name])].map(([v, n]) => `<button data-v="${v}" aria-pressed="${v === chip}">${n}</button>`).join(''); };
+let chip = ''; const chips = () => { $('chips').innerHTML = [['', 'Hammasi'], ...ZONES.slice(0, -1).map(z => [z.id, z.name])].map(([v, n]) => `<button data-v="${v}" aria-pressed="${v === chip}">${n}</button>`).join(''); };
 async function drawCat() { chips(); const l = PRODUCTS.filter(p => !chip || p.zone === chip); $('grid').innerHTML = l.map(p => `<button data-id="${p.id}"><img alt="" ${shots[p.id] ? `src="${shots[p.id]}"` : ''}><b>${p.name}</b><small>${money(p.price)}</small></button>`).join(''); for (const p of l) { const im = $('grid').querySelector(`[data-id=${p.id}] img`); if (!shots[p.id]) { await new Promise(r => setTimeout(r, 16)); im.src = shot(p); } } }
 $('chips').onclick = e => { const b = e.target.closest('button'); if (b) { chip = b.dataset.v; drawCat(); } };
-$('openCat').onclick = () => { if (mode === 'load') return; $('cat').showModal(); drawCat(); };
+$('openCat').onclick = () => { if (mode === 'load') return; chip = mode === 'overview' || zone === ZONES.at(-1) ? '' : zone.id; $('cat').showModal(); drawCat(); };
 $('grid').onclick = e => { const b = e.target.closest('button'); if (!b) return; $('cat').close(); const p = PRODUCTS.find(p => p.id === b.dataset.id), z = ZONES.find(z => z.id === p.zone); if (mode === 'walk' && zone === z || mode === 'focus' && item.zone === p.zone || calm) return toItem(p); toZone(z); const d = move.done; move.done = () => { d?.(); toItem(p); }; };
 
 // order
 let orderText = '';
-$('order').onclick = () => { $('cart').close(); toZone(ZONES[4]); const show = () => { receipt(); $('receipt').showModal(); }; if (move) move.done = show; else show(); };
+$('order').onclick = () => { $('cart').close(); toZone(ZONES.at(-1)); const show = () => { receipt(); $('receipt').showModal(); }; if (move) move.done = show; else show(); };
 function receipt() {
   const now = new Date(), two = n => String(n).padStart(2, '0'), d = `${two(now.getDate())}.${two(now.getMonth() + 1)}.${now.getFullYear()} ${two(now.getHours())}:${two(now.getMinutes())}`;
   $('paper').innerHTML = `<h2>${esc(SHOP.name)}</h2><p>Buyurtma, ${d}</p>${cart.map(c => `<div><span>${prod(c).name} × ${c.n}<small>${colours(c)}</small></span><span>${money(prod(c).price * c.n)}</span></div>`).join('')}<div class="all"><span>Jami</span><span>${money(sum())}</span></div>`;
@@ -340,5 +350,5 @@ load().then(() => {
   for (const n of ['doorL', 'doorR']) if (groups[n]) groups[n].userData.x0 = groups[n].position.x;
   $('load').hidden = true; $('enter').hidden = false; setMode('overview'); if (!calm) { over.k = 1.12; over.az = .62; }
   last = performance.now(); rid = requestAnimationFrame(frame);
-}).catch(e => { console.error(e); $('loadText').textContent = 'Salon yuklanmadi. Internetni tekshirib, sahifani yangilang.'; });
+}).catch(e => { console.error(e); $('loadText').textContent = 'Do‘kon yuklanmadi. Internetni tekshirib, sahifani yangilang.'; });
 self.showroom = { toZone: i => toZone(ZONES[i]), toItem: id => toItem(PRODUCTS.find(p => p.id === id)), get mode() { return mode; }, get moving() { return !!move; }, info: () => renderer.info.render, get dpr() { return dpr; } };

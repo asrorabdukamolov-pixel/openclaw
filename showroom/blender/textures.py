@@ -58,3 +58,7 @@ m = (.78 + .22 * v) * c; save('marble', np.stack([m, m * .995, m * .985], -1) * 
 # rug: looped pile with soft broken lines
 h = np.abs(np.sin(np.arange(N) / N * np.pi * 32))[:, None] * np.ones((1, N)) + noise(N, N, 1.5, 3) * .18
 save('rug', np.repeat(((.76 + h * .22 + noise(N, N, 20, 40) * .02) * .8)[..., None], 3, 2)); normal('rug_n', h, 1.6)
+
+# square tiles, 4 x 4 per repeat
+y, x = np.mgrid[0:N, 0:N] % 128; g_ = np.minimum(np.minimum(x, 127 - x), np.minimum(y, 127 - y)); tone = np.repeat(np.repeat(rng.normal(1, .012, (4, 4)), 128, 0), 128, 1)
+save('tile', np.repeat((np.where(g_ < 1, .8, 1.) * tone * .8)[..., None], 3, 2)); normal('tile_n', np.clip(g_, 0, 3) / 3., 1.2)
